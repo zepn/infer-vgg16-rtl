@@ -1,0 +1,400 @@
+// ============================================================================
+// acc_controller.sv  (TOP)
+// Inference controller: sequences a micro-programmed list of layers
+// (CONV / POOL / FC) over two ping-pong activation buffers, with a small
+// config register file, requantization after CONV/FC, and external
+// zero-latency weight/bias ROM ports.
+//
+// Config register map (32-bit words, written via cfg_wren/cfg_addr/cfg_wdata):
+//   word 0            : [7:0] num_layers
+//   layer i, base=1+6*i:
+//     base+0 : [2:0] op (0=CONV, 1=POOL, 2=FC); [3] relu; [4] req_bypass
+//     base+1 : [15:0] ci (or ni for FC); [31:16] co (or no for FC)
+//     base+2 : [15:0] h; [31:16] w   (input spatial dims; POOL uses input dims)
+//     base+3 : [31:0] req_mult
+//     base+4 : [5:0]  req_shift
+//     base+5 : reserved
+//
+// Input image is loaded through the ld_* port into buffer A (CHW raster).
+// After the last layer, results are readable through rd_addr/rd_data from the
+// buffer holding the final activations; out_size gives the word count.
+//
+// Buffer protocol: `cur` selects the source buffer (0: src=A dst=B,
+// 1: src=B dst=A). Engines read the source buffer combinationally and write
+// requantized/pooled results into the opposite buffer. `cur` flips at each
+// LAYER_END, so after the final layer `cur` points at the result buffer.
+//
+// Simplifications vs. the paper (documented in REPORT.md):
+//  - requant multiplier/shift are per-layer scalars (paper: per output channel;
+//    the parameter export contains no integer multiplier/shift table)
+//  - req_bypass layers emit acc[7:0] (final-logits scaling done externally)
+//  - single weight/bias ROM port pair time-multiplexed across layers
+//  - sequential engines (one MAC/cycle); the paper's PE array is a
+//    throughput optimization outside this export-driven scope
+// ============================================================================
+`default_nettype none
+module acc_controller #(
+    parameter int MAX_LAYERS = 16,
+    parameter int BUF_AW     = 14,  // buffer size = 2^BUF_AW bytes
+    parameter int W_AW       = 28,  // weight ROM address width
+    parameter int B_AW       = 12   // bias ROM address width
+) (
+    input  wire clk,
+    input  wire rst_n,
+
+    input  wire start,
+    output reg  busy,
+    output reg  done,
+
+    // config write port
+    input  wire         cfg_wren,
+    input  wire [15:0]  cfg_addr,
+    input  wire [31:0]  cfg_wdata,
+
+    // input load port (writes buffer A, CHW raster)
+    input  wire         ld_en,
+    input  wire [BUF_AW-1:0] ld_addr,
+    input  wire [7:0]   ld_data,
+
+    // result read port (final buffer, combinational)
+    input  wire [BUF_AW-1:0] rd_addr,
+    output wire [7:0]   rd_data,
+    output reg  [31:0]  out_size,
+
+    // external weight / bias ROM ports (zero latency)
+    output reg  [W_AW-1:0] w_addr,
+    input  wire [7:0]      w_data,
+    output wire [B_AW-1:0] b_addr,
+    input  wire [31:0]     b_data,
+
+    output reg  proto_err   // set on buffer/address protocol violation
+);
+    localparam BUF_BYTES = (1 << BUF_AW);
+
+    localparam [2:0] OP_CONV = 3'd0, OP_POOL = 3'd1, OP_FC = 3'd2;
+
+    // ---------------- config register file ----------------
+    reg [31:0] cfg_regs [0:6*MAX_LAYERS];
+
+    // ---------------- layer sequencer ----------------
+    reg [3:0] layer_idx;
+    reg [3:0] num_layers;
+    wire [31:0] cur_layer = cfg_regs[1 + 6*layer_idx];       // base+0: op/relu/byp
+    wire [31:0] cur_dims  = cfg_regs[1 + 6*layer_idx + 1];   // base+1: ci/co
+
+    // ---------------- activation buffers (ping-pong) ----------------
+    reg [7:0] buf_a [0:BUF_BYTES-1];
+    reg [7:0] buf_b [0:BUF_BYTES-1];
+
+    reg cur;             // 0: src=A dst=B ; 1: src=B dst=A
+
+    localparam [2:0] S_IDLE      = 3'd0,
+                     S_SETUP     = 3'd1,
+                     S_RUN       = 3'd2,
+                     S_POOL      = 3'd3,
+                     S_LAYER_END = 3'd4,
+                     S_DONE      = 3'd5;
+    reg [2:0] state;
+
+    // decoded current-layer config
+    wire [2:0]  op       = cur_layer[2:0];
+    wire        relu     = cur_layer[3];
+    wire        req_byp  = cur_layer[4];
+    wire [15:0] l_ci     = cur_dims[15:0];
+    wire [15:0] l_co     = cur_dims[31:16];
+    wire [15:0] l_h      = cfg_regs[1 + 6*layer_idx + 2][15:0];
+    wire [15:0] l_w      = cfg_regs[1 + 6*layer_idx + 2][31:16];
+    wire [31:0] l_mult   = cfg_regs[1 + 6*layer_idx + 3];
+    wire [5:0]  l_shift  = cfg_regs[1 + 6*layer_idx + 4][5:0];
+
+    // ---------------- engine interface nets (declared before use) ----------------
+    // conv engine
+    reg          conv_start;
+    wire         conv_busy, conv_done;
+    wire [25:0]  conv_in_addr;
+    wire [23:0]  conv_w_addr;
+    wire [9:0]   conv_b_addr;
+    wire         conv_o_vld;
+    wire [15:0]  conv_o_ch, conv_o_y, conv_o_x;
+    wire signed [31:0] conv_o_acc;
+
+    // fc engine
+    reg          fc_start;
+    wire         fc_busy, fc_done;
+    wire [15:0]  fc_i_addr;
+    wire [W_AW-1:0] fc_w_addr;
+    wire [B_AW-1:0]  fc_b_addr;
+    wire         fc_o_vld;
+    wire [15:0]  fc_o_ch;
+    wire signed [31:0] fc_o_acc;
+
+    // pool
+    reg          pool_start;
+    wire         pool_busy, pool_done;
+    wire         pool_in_vld, pool_in_rdy;
+    wire signed [7:0] pool_in_data;
+    wire         pool_out_vld;
+    wire signed [7:0] pool_out_data;
+
+    // requant path
+    wire signed [7:0] req_q;
+    wire signed [31:0] eng_o_acc  = (op == OP_FC) ? fc_o_acc : conv_o_acc;
+    wire signed [7:0] req_qnext   = req_byp ? eng_o_acc[7:0] : req_q;
+
+    // ---------------- engine read path (source buffer) ----------------
+    wire [BUF_AW-1:0] eng_rd_addr = (op == OP_FC) ? fc_i_addr[BUF_AW-1:0]
+                                                  : conv_in_addr[BUF_AW-1:0];
+    wire [7:0] eng_rd_data = cur ? buf_b[eng_rd_addr] : buf_a[eng_rd_addr];
+
+    // ---------------- weight/bias port mux ----------------
+    always @(*) begin
+        if (op == OP_FC) w_addr = fc_w_addr;
+        else             w_addr = {{(W_AW-24){1'b0}}, conv_w_addr};
+    end
+    assign b_addr = (op == OP_FC) ? fc_b_addr
+                                  : {{(B_AW-10){1'b0}}, conv_b_addr};
+
+    // ---------------- result read port ----------------
+    assign rd_data = cur ? buf_b[rd_addr] : buf_a[rd_addr];
+
+    // ---------------- pool sequencing ----------------
+    localparam [1:0] PS_IDLE = 2'd0, PS_FEED = 2'd1, PS_WAIT = 2'd2;
+    reg [1:0]  pool_state;
+    reg [15:0] pool_plane;      // current input plane index
+    reg [15:0] pool_pix;        // accepted input pixels in current plane
+    reg [15:0] pool_oi;         // accepted output pixels in current plane
+    reg [15:0] pool_oy;         // current 2x2 block row (input rows 2*oy, 2*oy+1)
+    reg [15:0] pool_ox;         // current 2x2 block col (input cols 2*ox, 2*ox+1)
+    reg [15:0] pool_plane_w;    // pixels per input plane  = l_h*l_w
+    reg [15:0] pool_ow;         // output pixels per plane = (h/2)*(w/2)
+
+    // pool2x2 maxes four CONSECUTIVE input pixels, so the source address
+    // must deliver each 2x2 block's four pixels back-to-back (block raster
+    // order; within a block: top-left, top-right, bottom-left, bottom-right).
+    // Linear raster order would NOT do for width > 2: four consecutive raster
+    // pixels are a 1x4 strip, not a 2x2 block (this was the tb_e2e mismatch).
+    wire [31:0] pool_row = ({16'd0, pool_oy} << 1) + {31'd0, pool_pix[1]};
+    wire [31:0] pool_col = ({16'd0, pool_ox} << 1) + {31'd0, pool_pix[0]};
+    wire [31:0] pool_src_full = ({16'd0, pool_plane} * {16'd0, pool_plane_w})
+                              + pool_row * {16'd0, l_w} + pool_col;
+    wire [31:0] pool_dst_full = ({16'd0, pool_plane} * {16'd0, pool_ow})
+                              + {16'd0, pool_oi};
+    wire [BUF_AW-1:0] pool_src_addr = pool_src_full[BUF_AW-1:0];
+    wire [BUF_AW-1:0] pool_dst_addr = pool_dst_full[BUF_AW-1:0];
+    assign pool_in_vld  = (pool_state == PS_FEED);
+    assign pool_in_data = cur ? buf_b[pool_src_addr] : buf_a[pool_src_addr];
+
+    // ---------------- dst write mux ----------------
+    wire [31:0] conv_dst_full = (({16'd0, conv_o_ch} * {16'd0, l_h})
+                                 + {16'd0, conv_o_y}) * {16'd0, l_w}
+                              + {16'd0, conv_o_x};
+    wire [BUF_AW-1:0] conv_dst_addr = conv_dst_full[BUF_AW-1:0];
+
+    reg          dst_we;
+    reg [BUF_AW-1:0] dst_waddr;
+    reg [7:0]   dst_wdata;
+
+    always @(*) begin
+        case (op)
+            OP_POOL: begin
+                dst_we    = pool_out_vld;   // out_rdy tied high: always accepted
+                dst_waddr = pool_dst_addr;
+                dst_wdata = pool_out_data;
+            end
+            OP_FC: begin
+                dst_we    = fc_o_vld;
+                dst_waddr = fc_o_ch[BUF_AW-1:0];
+                dst_wdata = req_qnext;
+            end
+            default: begin // OP_CONV
+                dst_we    = conv_o_vld;
+                dst_waddr = conv_dst_addr;
+                dst_wdata = req_qnext;
+            end
+        endcase
+    end
+
+    // ---------------- main FSM ----------------
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            state <= S_IDLE;
+            busy <= 1'b0; done <= 1'b0;
+            layer_idx <= 0; num_layers <= 0; cur <= 0;
+            out_size <= 0; proto_err <= 1'b0;
+            conv_start <= 1'b0; fc_start <= 1'b0; pool_start <= 1'b0;
+            pool_state <= PS_IDLE;
+            pool_plane <= 0; pool_pix <= 0; pool_oi <= 0;
+            pool_oy <= 0; pool_ox <= 0;
+            pool_plane_w <= 0; pool_ow <= 0;
+        end else begin
+            done <= 1'b0;
+            conv_start <= 1'b0;
+            fc_start <= 1'b0;
+            pool_start <= 1'b0;
+
+            // config writes (TB writes before start; allowed any time)
+            if (cfg_wren && cfg_addr < 16'(6*MAX_LAYERS+1)) begin
+                cfg_regs[cfg_addr] <= cfg_wdata;
+                if (cfg_addr == 0) num_layers <= cfg_wdata[7:0];
+            end
+
+            // input load (only meaningful while idle)
+            if (ld_en) begin
+                buf_a[ld_addr] <= ld_data;
+                if (ld_addr >= BUF_AW'(BUF_BYTES-1)) proto_err <= 1'b1;
+            end
+
+            case (state)
+                S_IDLE: begin
+                    busy <= 1'b0;
+                    if (start) begin
+                        busy <= 1'b1;
+                        cur <= 1'b0;
+                        layer_idx <= 0;
+                        state <= S_SETUP;
+                    end
+                end
+                S_SETUP: begin
+                    if (op == OP_CONV) begin
+                        conv_start <= 1'b1;
+                        state <= S_RUN;
+                    end else if (op == OP_FC) begin
+                        fc_start <= 1'b1;
+                        state <= S_RUN;
+                    end else begin
+                        // pool setup: plane 0
+                        pool_plane <= 0; pool_pix <= 0; pool_oi <= 0;
+                        pool_oy <= 0; pool_ox <= 0;
+                        pool_plane_w <= l_h * l_w;
+                        pool_ow <= (l_h >> 1) * (l_w >> 1);
+                        pool_state <= PS_FEED;
+                        pool_start <= 1'b1;
+                        state <= S_POOL;
+                    end
+                end
+                S_RUN: begin
+                    if ((op == OP_CONV) && conv_done) state <= S_LAYER_END;
+                    if ((op == OP_FC)   && fc_done)   state <= S_LAYER_END;
+                end
+                S_POOL: begin
+                    case (pool_state)
+                        PS_FEED: begin
+                            if (pool_in_vld && pool_in_rdy) begin
+                                if (pool_pix == pool_plane_w - 16'd1) begin
+                                    pool_state <= PS_WAIT;
+                                end else begin
+                                    pool_pix <= pool_pix + 1'b1;
+                                    // advance block cursor after each block's
+                                    // 4th pixel (block raster order)
+                                    if (pool_pix[1:0] == 2'd3) begin
+                                        if (pool_ox == (l_w >> 1) - 16'd1) begin
+                                            pool_ox <= 16'd0;
+                                            pool_oy <= pool_oy + 1'b1;
+                                        end else begin
+                                            pool_ox <= pool_ox + 1'b1;
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                        PS_WAIT: begin
+                            if (pool_done) begin
+                                if (pool_plane == l_ci - 16'd1) begin
+                                    pool_state <= PS_IDLE;
+                                    state <= S_LAYER_END;
+                                end else begin
+                                    // next input plane
+                                    pool_plane <= pool_plane + 1'b1;
+                                    pool_pix <= 0;
+                                    pool_oi <= 0;
+                                    pool_oy <= 0;
+                                    pool_ox <= 0;
+                                    pool_state <= PS_FEED;
+                                    pool_start <= 1'b1;
+                                end
+                            end
+                        end
+                        default: pool_state <= PS_IDLE;
+                    endcase
+                    // pool output writes are counted here (out_rdy tied high)
+                    if (pool_out_vld) pool_oi <= pool_oi + 1'b1;
+                end
+                S_LAYER_END: begin
+                    // record output size
+                    case (op)
+                        OP_CONV: out_size <= l_co * l_h * l_w;
+                        OP_POOL: out_size <= l_ci * (l_h >> 1) * (l_w >> 1);
+                        OP_FC:   out_size <= l_co;
+                    endcase
+                    cur <= ~cur;
+                    if (layer_idx == num_layers - 4'd1) begin
+                        state <= S_DONE;
+                    end else begin
+                        layer_idx <= layer_idx + 1'b1;
+                        state <= S_SETUP;
+                    end
+                end
+                S_DONE: begin
+                    done <= 1'b1;
+                    busy <= 1'b0;
+                    state <= S_IDLE;
+                end
+                default: state <= S_IDLE;
+            endcase
+        end
+    end
+
+    // dst writes (registered memory write into the non-source buffer)
+    always @(posedge clk) begin
+        if (dst_we) begin
+            if (cur) buf_a[dst_waddr] <= dst_wdata;
+            else     buf_b[dst_waddr] <= dst_wdata;
+            if (dst_waddr >= BUF_AW'(BUF_BYTES-1)) proto_err <= 1'b1;
+        end
+    end
+
+    // ---------------- engine instances ----------------
+    // requant
+    requant_unit #(.ACC_W(32), .MULT_W(32), .SHIFT_W(6), .OUT_W(8)) u_req (
+        .acc       (eng_o_acc),
+        .mult      (l_mult),
+        .shift     (l_shift),
+        .relu_clip (relu),
+        .qnext     (req_q)
+    );
+
+    // conv engine
+    conv_engine #(.WB(4), .IN_AW(26), .W_AW(24), .B_AW(10)) u_conv (
+        .clk(clk), .rst_n(rst_n),
+        .start(conv_start), .busy(conv_busy), .done(conv_done),
+        .cfg_ci(l_ci), .cfg_co(l_co), .cfg_h(l_h), .cfg_w(l_w),
+        .in_addr(conv_in_addr), .in_data(eng_rd_data),
+        .w_addr(conv_w_addr), .w_data(w_data),
+        .b_addr(conv_b_addr), .b_data(b_data),
+        .o_vld(conv_o_vld), .o_rdy(1'b1),
+        .o_ch(conv_o_ch), .o_y(conv_o_y), .o_x(conv_o_x), .o_acc(conv_o_acc)
+    );
+
+    // fc engine
+    fc_engine #(.WB(8), .I_AW(16), .W_AW(28), .B_AW(12)) u_fc (
+        .clk(clk), .rst_n(rst_n),
+        .start(fc_start), .busy(fc_busy), .done(fc_done),
+        .cfg_ni(l_ci), .cfg_no(l_co),
+        .i_addr(fc_i_addr), .i_data(eng_rd_data),
+        .w_addr(fc_w_addr), .w_data(w_data),
+        .b_addr(fc_b_addr), .b_data(b_data),
+        .o_vld(fc_o_vld), .o_rdy(1'b1),
+        .o_ch(fc_o_ch), .o_acc(fc_o_acc)
+    );
+
+    // pool
+    pool2x2 u_pool (
+        .clk(clk), .rst_n(rst_n),
+        .start(pool_start), .busy(pool_busy), .done(pool_done),
+        .cfg_h(l_h), .cfg_w(l_w),
+        .in_vld(pool_in_vld), .in_rdy(pool_in_rdy), .in_data(pool_in_data),
+        .out_vld(pool_out_vld), .out_rdy(1'b1), .out_data(pool_out_data)
+    );
+
+endmodule
+`default_nettype wire
