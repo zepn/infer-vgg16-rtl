@@ -1,4 +1,5 @@
 
+PRJS/*/work
 PRJS/*/*.wlf
 SRCS/*/*.out
 SRCS/*/*.log

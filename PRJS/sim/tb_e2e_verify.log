@@ -1,0 +1,48 @@
+==========================================================================================
+ [TB_E2E] SCALED VGG16 PIPELINE BIT-TRUE VERIFICATION REPORT
+==========================================================================================
+ Clock Period   : 10.00 ns (100.0 MHz) | Programmed Layers : 7
+ Input Stimulus : e2e_input.mem (3072 bytes | Non-Zero: 3060/3072 | Min: 0x00, Max: 0xff)
+ Golden Vector  : e2e_golden.mem (10 classes, INT8 bypass output)
+
+ [1] LAYER-BY-LAYER EXECUTION PROFILE (Inference Window: cyc 6232 -> 1201745)
+ -----------------------------------------------------------------------------------------
+  Layer | Name     | Op Type  | Tensor Spec    | Start    | End      | Cycles   | Time(us)| Share
+ -----------------------------------------------------------------------------------------
+   0   | conv0    | CONV3x3  | 3->8   32x32   |     6232 |   243806 |   237574 | 2375.74 |  19.9%
+   1   | conv1    | CONV3x3  | 8->8   32x32   |   243806 |   850019 |   606213 | 6062.13 |  50.7%
+   2   | pool0    | POOL2x2  | 8ch    32->16  |   850019 |   860285 |    10266 |  102.66 |   0.9%
+   3   | conv3    | CONV3x3  | 8->16  16x16   |   860285 |  1163394 |   303109 | 3031.09 |  25.4%
+   4   | pool1    | POOL2x2  | 16ch   16->8   |  1163394 |  1168564 |     5170 |   51.70 |   0.4%
+   5   | fc5      | FC_RELU  | 1024->32       |  1168564 |  1201400 |    32836 |  328.36 |   2.7%
+   6   | fc6      | FC_BYP   | 32->10         |  1201400 |  1201745 |      345 |    3.45 |   0.0%
+ -----------------------------------------------------------------------------------------
+
+ [2] CONTROLLER STATUS & HANDSHAKE CHECK
+ -----------------------------------------------------------------------------------------
+  proto_err : 0 (Expected: 0) | busy : 0 (Expected: 0) | out_size : 10 (Expected: 10)
+
+ [3] CLASS-BY-CLASS OUTPUT COMPARISON (Golden vs RTL rd_data)
+ -----------------------------------------------------------------------------------------
+  Class | Golden (Hex / Unsigned / Signed) | RTL    (Hex / Unsigned / Signed) | Diff | Status
+ -----------------------------------------------------------------------------------------
+     0  |   0x24  /    36    /     36     |   0x24  /    36    /     36     |    0 | MATCH
+     1  |   0x6f  /   111    /    111     |   0x6f  /   111    /    111     |    0 | MATCH
+     2  |   0x5a  /    90    /     90     |   0x5a  /    90    /     90     |    0 | MATCH
+     3  |   0x5d  /    93    /     93     |   0x5d  /    93    /     93     |    0 | MATCH
+     4  |   0xd6  /   214    /    -42     |   0xd6  /   214    /    -42     |    0 | MATCH
+     5  |   0x00  /     0    /      0     |   0x00  /     0    /      0     |    0 | MATCH
+     6  |   0x6c  /   108    /    108     |   0x6c  /   108    /    108     |    0 | MATCH
+     7  |   0x1f  /    31    /     31     |   0x1f  /    31    /     31     |    0 | MATCH
+     8  |   0x05  /     5    /      5     |   0x05  /     5    /      5     |    0 | MATCH
+     9  |   0x5f  /    95    /     95     |   0x5f  /    95    /     95     |    0 | MATCH
+ -----------------------------------------------------------------------------------------
+
+ [4] PERFORMANCE & FINAL VERIFICATION SUMMARY
+ -----------------------------------------------------------------------------------------
+  Top-1 Prediction       : Golden Class 1 (score= 111) vs RTL Class 1 (score= 111) ->    MATCH
+  Bit-True Accuracy      : 10 / 10 matched (Mismatch Count: 0, Max Abs Error: 0)
+  Cycle Breakdown        : Config=86 cyc | Input Load=6144 cyc | Pure Inference=1195513 cyc (Total=1201748 cyc)
+  Inference Latency      : 11955.13 us @ 100.0 MHz | Throughput: 190.55 MOPS (1139008 MACs)
+  FINAL VERDICT          : PASS (100% Bit-True Match with Python Golden Model)
+==========================================================================================

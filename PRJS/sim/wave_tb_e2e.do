@@ -1,6 +1,11 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate -divider {=== TB ===}
+add wave -noupdate -radix hexadecimal /tb_e2e/CLK_PERIOD_NS
+add wave -noupdate -radix hexadecimal /tb_e2e/NUM_LAYERS
+add wave -noupdate -radix hexadecimal /tb_e2e/IN_BYTES
+add wave -noupdate -radix hexadecimal /tb_e2e/OUT_CLASSES
+add wave -noupdate -radix hexadecimal /tb_e2e/TOTAL_MACS
 add wave -noupdate -radix hexadecimal /tb_e2e/clk
 add wave -noupdate -radix hexadecimal /tb_e2e/rst_n
 add wave -noupdate -radix hexadecimal /tb_e2e/start
@@ -32,6 +37,7 @@ add wave -noupdate -radix hexadecimal /tb_e2e/w6
 add wave -noupdate -radix hexadecimal /tb_e2e/b6
 add wave -noupdate -radix hexadecimal /tb_e2e/e2e_input
 add wave -noupdate -radix hexadecimal /tb_e2e/e2e_golden
+add wave -noupdate -radix hexadecimal /tb_e2e/rtl_capture
 add wave -noupdate -radix hexadecimal /tb_e2e/layer
 add wave -noupdate -radix hexadecimal /tb_e2e/lop
 add wave -noupdate -radix hexadecimal /tb_e2e/w_mux
@@ -39,8 +45,38 @@ add wave -noupdate -radix hexadecimal /tb_e2e/b_mux
 add wave -noupdate -radix hexadecimal /tb_e2e/errors
 add wave -noupdate -radix hexadecimal /tb_e2e/cyc
 add wave -noupdate -radix hexadecimal /tb_e2e/i
-add wave -noupdate -radix hexadecimal /tb_e2e/rd_val
+add wave -noupdate -radix hexadecimal /tb_e2e/log_fd
+add wave -noupdate -radix hexadecimal /tb_e2e/cfg_start_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/cfg_end_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/load_start_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/load_end_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/infer_start_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/infer_end_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/infer_cycles
+add wave -noupdate -radix hexadecimal /tb_e2e/cfg_cycles
+add wave -noupdate -radix hexadecimal /tb_e2e/load_cycles
 add wave -noupdate -radix hexadecimal /tb_e2e/done_seen
+add wave -noupdate -radix hexadecimal /tb_e2e/in_infer
+add wave -noupdate -radix hexadecimal /tb_e2e/prev_layer
+add wave -noupdate -radix hexadecimal /tb_e2e/layer_start_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/layer_end_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/layer_visited
+add wave -noupdate -radix hexadecimal /tb_e2e/layer_closed
+add wave -noupdate -radix hexadecimal /tb_e2e/w_rom_reads
+add wave -noupdate -radix hexadecimal /tb_e2e/prev_w_addr
+add wave -noupdate -radix hexadecimal /tb_e2e/l_cyc
+add wave -noupdate -radix hexadecimal /tb_e2e/max_abs_diff
+add wave -noupdate -radix hexadecimal /tb_e2e/abs_diff
+add wave -noupdate -radix hexadecimal /tb_e2e/diff_signed
+add wave -noupdate -radix hexadecimal /tb_e2e/in_nz_cnt
+add wave -noupdate -radix hexadecimal /tb_e2e/in_min_u
+add wave -noupdate -radix hexadecimal /tb_e2e/in_max_u
+add wave -noupdate -radix hexadecimal /tb_e2e/gold_top1_idx
+add wave -noupdate -radix hexadecimal /tb_e2e/rtl_top1_idx
+add wave -noupdate -radix hexadecimal /tb_e2e/gold_top1_val
+add wave -noupdate -radix hexadecimal /tb_e2e/rtl_top1_val
+add wave -noupdate -radix hexadecimal /tb_e2e/infer_us
+add wave -noupdate -radix hexadecimal /tb_e2e/mops
 add wave -noupdate -divider {=== DUT ===}
 add wave -noupdate -radix hexadecimal /tb_e2e/dut/MAX_LAYERS
 add wave -noupdate -radix hexadecimal /tb_e2e/dut/BUF_AW
@@ -149,9 +185,9 @@ add wave -noupdate -radix hexadecimal /tb_e2e/dut/dst_we
 add wave -noupdate -radix hexadecimal /tb_e2e/dut/dst_waddr
 add wave -noupdate -radix hexadecimal /tb_e2e/dut/dst_wdata
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {0 ps} 0}
-quietly wave cursor active 0
-configure wave -namecolwidth 131
+WaveRestoreCursors {{Cursor 1} {13000 ps} 0}
+quietly wave cursor active 1
+configure wave -namecolwidth 169
 configure wave -valuecolwidth 120
 configure wave -justifyvalue left
 configure wave -signalnamewidth 1
@@ -165,4 +201,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits us
 update
-WaveRestoreZoom {0 ps} {31114 ps}
+WaveRestoreZoom {0 ps} {30250 ps}
