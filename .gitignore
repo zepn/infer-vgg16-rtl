@@ -1,5 +1,6 @@
 
 PRJS/*/work
+PRJS/*/*.ini
 PRJS/*/*.wlf
 SRCS/*/*.out
 SRCS/*/*.log
