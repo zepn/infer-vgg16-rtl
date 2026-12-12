@@ -263,16 +263,17 @@ module acc_controller #(
             fc_start <= 1'b0;
             pool_start <= 1'b0;
 
-            // config writes (TB writes before start; allowed any time)
-            if (cfg_wren && cfg_addr < 16'(6*MAX_LAYERS+1)) begin
-                cfg_regs[cfg_addr] <= cfg_wdata;
-                if (cfg_addr == 0) num_layers <= cfg_wdata[7:0];
+            // config writes (num_layers만 갱신, cfg_regs 배열 쓰기는 380라인대로 이동)
+            if (cfg_wren && cfg_addr == 16'd0) begin
+                num_layers <= cfg_wdata[7:0];
             end
 
-            // input load (only meaningful while idle)
-            if (ld_en) begin
-                buf_a[ld_addr] <= ld_data;
-                if (ld_addr >= BUF_AW'(BUF_BYTES-1)) perr_ld <= 1'b1;
+            // 프로토콜 에러 플래그만 갱신 (buf_a 쓰기는 380라인대로 이동)
+            if (ld_en && (ld_addr >= BUF_AW'(BUF_BYTES-1))) begin
+                perr_ld <= 1'b1;
+            end
+            if (dst_we && (dst_waddr >= BUF_AW'(BUF_BYTES-1))) begin
+                perr_dst <= 1'b1;
             end
 
             case (state)
@@ -376,12 +377,22 @@ module acc_controller #(
         end
     end
 
-    // dst writes (registered memory write into the non-source buffer)
+    // dst, load, config writes (비동기 리셋 제거 + buf_a 단일 쓰기 포트로 통합)
+    wire              buf_a_we    = ld_en || (dst_we && cur);
+    wire [BUF_AW-1:0] buf_a_waddr = ld_en ? ld_addr : dst_waddr;
+    wire [7:0]        buf_a_wdata = ld_en ? ld_data : dst_wdata;
+
     always @(posedge clk) begin
-        if (dst_we) begin
-            if (cur) buf_a[dst_waddr] <= dst_wdata;
-            else     buf_b[dst_waddr] <= dst_wdata;
-            if (dst_waddr >= BUF_AW'(BUF_BYTES-1)) perr_dst <= 1'b1;
+        if (cfg_wren && cfg_addr < 16'(6*MAX_LAYERS+1)) begin
+            cfg_regs[cfg_addr] <= cfg_wdata;
+        end
+
+        if (buf_a_we) begin
+            buf_a[buf_a_waddr] <= buf_a_wdata;
+        end
+
+        if (dst_we && !cur) begin
+            buf_b[dst_waddr] <= dst_wdata;
         end
     end
 

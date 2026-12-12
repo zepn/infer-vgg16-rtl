@@ -225,8 +225,6 @@ module tssc_conv_engine #(
                 end
                 // fetch 16 activations for this group (zero if out of range)
                 S_ACT: begin
-                    if (in_range) act_win[act_cnt] <= in_data;
-                    else          act_win[act_cnt] <= 8'sd0;
                     if (act_cnt == 16-1) begin
                         state <= S_MAC;
                     end else begin
@@ -283,6 +281,14 @@ module tssc_conv_engine #(
                 end
                 default: state <= S_IDLE;
             endcase
+        end
+    end
+
+    // act_win 업데이트 (비동기 리셋 제거)
+    always @(posedge clk) begin
+        if (state == S_ACT) begin
+            if (in_range) act_win[act_cnt] <= in_data;
+            else          act_win[act_cnt] <= 8'sd0;
         end
     end
 endmodule
