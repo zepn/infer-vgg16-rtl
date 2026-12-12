@@ -12,7 +12,8 @@
 # =====
 # 1. Set variables
 # =====
-set tb_top tb_tssc
+set tb_top tb_tssc_conv
+#set tb_top tb_tssc
 #set tb_top tb_e2e
 
 #set tb_top tb_conv
@@ -34,7 +35,8 @@ vsim -t 1ps           \
 # =====
 # 3. Create waves
 # =====
-do wave_tb_tssc.do
+do wave_tb_tssc_conv.do
+#do wave_tb_tssc.do
 #do wave_tb_e2e.do
 
 #do wave_tb_conv.do

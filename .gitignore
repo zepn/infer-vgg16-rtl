@@ -4,6 +4,6 @@ PRJS/*/*.ini
 PRJS/*/*.wlf
 SRCS/*/*.out
 SRCS/*/*.log
-RTL_Parameter/*/*.npz
-RTL_Parameter/*/mem_export
-RTL_Parameter/20261207T122732547426Z/fc*.mem
+RTL_Parameter/*/*/*.npz
+RTL_Parameter/*/*/mem_export
+RTL_Parameter/baseline/20261207T122732547426Z/fc*.mem

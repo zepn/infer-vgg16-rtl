@@ -8,7 +8,8 @@
 // Config register map (32-bit words, written via cfg_wren/cfg_addr/cfg_wdata):
 //   word 0            : [7:0] num_layers
 //   layer i, base=1+6*i:
-//     base+0 : [2:0] op (0=CONV, 1=POOL, 2=FC); [3] relu; [4] req_bypass
+//     base+0 : [2:0] op (0=CONV, 1=POOL, 2=FC); [3] relu; [4] req_bypass;
+//             [5] tssc_en (1: use tssc_conv_engine for CONV layers)
 //     base+1 : [15:0] ci (or ni for FC); [31:16] co (or no for FC)
 //     base+2 : [15:0] h; [31:16] w   (input spatial dims; POOL uses input dims)
 //     base+3 : [31:0] req_mult
@@ -34,10 +35,11 @@
 // ============================================================================
 `default_nettype none
 module acc_controller #(
-    parameter int MAX_LAYERS = 16,
+    parameter int MAX_LAYERS = 32,  // VGG16 needs 21 entries (13 conv + 5 pool + 3 fc)
     parameter int BUF_AW     = 14,  // buffer size = 2^BUF_AW bytes
     parameter int W_AW       = 28,  // weight ROM address width
-    parameter int B_AW       = 12   // bias ROM address width
+    parameter int B_AW       = 12,  // bias ROM address width
+    parameter int TSSC_EN    = 1    // 1: instantiate tssc_conv_engine alongside conv_engine
 ) (
     input  wire clk,
     input  wire rst_n,
@@ -67,7 +69,7 @@ module acc_controller #(
     output wire [B_AW-1:0] b_addr,
     input  wire [31:0]     b_data,
 
-    output reg  proto_err   // set on buffer/address protocol violation
+    output wire proto_err   // set on buffer/address protocol violation
 );
     localparam BUF_BYTES = (1 << BUF_AW);
 
@@ -76,9 +78,15 @@ module acc_controller #(
     // ---------------- config register file ----------------
     reg [31:0] cfg_regs [0:6*MAX_LAYERS];
 
+    // protocol error flags (single driver each; OR-ed for the output)
+    reg perr_ld;   // input-load address violation
+    reg perr_dst;  // dst-write address violation
+    assign proto_err = perr_ld | perr_dst;
+
     // ---------------- layer sequencer ----------------
-    reg [3:0] layer_idx;
-    reg [3:0] num_layers;
+    // 8-bit: VGG16 has 13 conv + 5 pool + 3 fc = 21 layer entries
+    reg [7:0] layer_idx;
+    reg [7:0] num_layers;
     wire [31:0] cur_layer = cfg_regs[1 + 6*layer_idx];       // base+0: op/relu/byp
     wire [31:0] cur_dims  = cfg_regs[1 + 6*layer_idx + 1];   // base+1: ci/co
 
@@ -100,6 +108,7 @@ module acc_controller #(
     wire [2:0]  op       = cur_layer[2:0];
     wire        relu     = cur_layer[3];
     wire        req_byp  = cur_layer[4];
+    wire        l_tssc   = cur_layer[5];  // 1: route CONV to tssc_conv_engine
     wire [15:0] l_ci     = cur_dims[15:0];
     wire [15:0] l_co     = cur_dims[31:16];
     wire [15:0] l_h      = cfg_regs[1 + 6*layer_idx + 2][15:0];
@@ -117,6 +126,26 @@ module acc_controller #(
     wire         conv_o_vld;
     wire [15:0]  conv_o_ch, conv_o_y, conv_o_x;
     wire signed [31:0] conv_o_acc;
+
+    // tssc conv engine (ASU + BSMAC)
+    reg          tssc_start;
+    wire         tssc_busy, tssc_done;
+    wire [25:0]  tssc_in_addr;
+    wire [23:0]  tssc_w_addr;
+    wire [9:0]   tssc_b_addr;
+    wire         tssc_o_vld;
+    wire [15:0]  tssc_o_ch, tssc_o_y, tssc_o_x;
+    wire signed [31:0] tssc_o_acc;
+
+    // merged conv output (select dense vs tssc by l_tssc)
+    wire         conv_o_vld_m   = l_tssc ? tssc_o_vld : conv_o_vld;
+    wire [15:0]  conv_o_ch_m    = l_tssc ? tssc_o_ch  : conv_o_ch;
+    wire [15:0]  conv_o_y_m     = l_tssc ? tssc_o_y   : conv_o_y;
+    wire [15:0]  conv_o_x_m     = l_tssc ? tssc_o_x   : conv_o_x;
+    wire signed [31:0] conv_o_acc_m = l_tssc ? tssc_o_acc : conv_o_acc;
+    wire         conv_done_m    = l_tssc ? tssc_done  : conv_done;
+    wire [25:0]  conv_in_addr_m = l_tssc ? tssc_in_addr : conv_in_addr;
+    wire [23:0]  conv_w_addr_m  = l_tssc ? tssc_w_addr  : conv_w_addr;
 
     // fc engine
     reg          fc_start;
@@ -138,18 +167,18 @@ module acc_controller #(
 
     // requant path
     wire signed [7:0] req_q;
-    wire signed [31:0] eng_o_acc  = (op == OP_FC) ? fc_o_acc : conv_o_acc;
+    wire signed [31:0] eng_o_acc  = (op == OP_FC) ? fc_o_acc : conv_o_acc_m;
     wire signed [7:0] req_qnext   = req_byp ? eng_o_acc[7:0] : req_q;
 
     // ---------------- engine read path (source buffer) ----------------
     wire [BUF_AW-1:0] eng_rd_addr = (op == OP_FC) ? fc_i_addr[BUF_AW-1:0]
-                                                  : conv_in_addr[BUF_AW-1:0];
+                                                  : conv_in_addr_m[BUF_AW-1:0];
     wire [7:0] eng_rd_data = cur ? buf_b[eng_rd_addr] : buf_a[eng_rd_addr];
 
     // ---------------- weight/bias port mux ----------------
     always @(*) begin
         if (op == OP_FC) w_addr = fc_w_addr;
-        else             w_addr = {{(W_AW-24){1'b0}}, conv_w_addr};
+        else             w_addr = {{(W_AW-24){1'b0}}, conv_w_addr_m};
     end
     assign b_addr = (op == OP_FC) ? fc_b_addr
                                   : {{(B_AW-10){1'b0}}, conv_b_addr};
@@ -185,9 +214,9 @@ module acc_controller #(
     assign pool_in_data = cur ? buf_b[pool_src_addr] : buf_a[pool_src_addr];
 
     // ---------------- dst write mux ----------------
-    wire [31:0] conv_dst_full = (({16'd0, conv_o_ch} * {16'd0, l_h})
-                                 + {16'd0, conv_o_y}) * {16'd0, l_w}
-                              + {16'd0, conv_o_x};
+    wire [31:0] conv_dst_full = (({16'd0, conv_o_ch_m} * {16'd0, l_h})
+                                 + {16'd0, conv_o_y_m}) * {16'd0, l_w}
+                              + {16'd0, conv_o_x_m};
     wire [BUF_AW-1:0] conv_dst_addr = conv_dst_full[BUF_AW-1:0];
 
     reg          dst_we;
@@ -207,7 +236,7 @@ module acc_controller #(
                 dst_wdata = req_qnext;
             end
             default: begin // OP_CONV
-                dst_we    = conv_o_vld;
+                dst_we    = conv_o_vld_m;
                 dst_waddr = conv_dst_addr;
                 dst_wdata = req_qnext;
             end
@@ -220,8 +249,9 @@ module acc_controller #(
             state <= S_IDLE;
             busy <= 1'b0; done <= 1'b0;
             layer_idx <= 0; num_layers <= 0; cur <= 0;
-            out_size <= 0; proto_err <= 1'b0;
+            out_size <= 0; perr_ld <= 1'b0; perr_dst <= 1'b0;
             conv_start <= 1'b0; fc_start <= 1'b0; pool_start <= 1'b0;
+            tssc_start <= 1'b0;
             pool_state <= PS_IDLE;
             pool_plane <= 0; pool_pix <= 0; pool_oi <= 0;
             pool_oy <= 0; pool_ox <= 0;
@@ -229,6 +259,7 @@ module acc_controller #(
         end else begin
             done <= 1'b0;
             conv_start <= 1'b0;
+            tssc_start <= 1'b0;
             fc_start <= 1'b0;
             pool_start <= 1'b0;
 
@@ -241,7 +272,7 @@ module acc_controller #(
             // input load (only meaningful while idle)
             if (ld_en) begin
                 buf_a[ld_addr] <= ld_data;
-                if (ld_addr >= BUF_AW'(BUF_BYTES-1)) proto_err <= 1'b1;
+                if (ld_addr >= BUF_AW'(BUF_BYTES-1)) perr_ld <= 1'b1;
             end
 
             case (state)
@@ -257,6 +288,7 @@ module acc_controller #(
                 S_SETUP: begin
                     if (op == OP_CONV) begin
                         conv_start <= 1'b1;
+                        tssc_start <= 1'b1;
                         state <= S_RUN;
                     end else if (op == OP_FC) begin
                         fc_start <= 1'b1;
@@ -273,7 +305,7 @@ module acc_controller #(
                     end
                 end
                 S_RUN: begin
-                    if ((op == OP_CONV) && conv_done) state <= S_LAYER_END;
+                    if ((op == OP_CONV) && conv_done_m) state <= S_LAYER_END;
                     if ((op == OP_FC)   && fc_done)   state <= S_LAYER_END;
                 end
                 S_POOL: begin
@@ -327,10 +359,10 @@ module acc_controller #(
                         OP_FC:   out_size <= l_co;
                     endcase
                     cur <= ~cur;
-                    if (layer_idx == num_layers - 4'd1) begin
+                    if (layer_idx == num_layers - 8'd1) begin
                         state <= S_DONE;
                     end else begin
-                        layer_idx <= layer_idx + 1'b1;
+                        layer_idx <= layer_idx + 8'd1;
                         state <= S_SETUP;
                     end
                 end
@@ -349,7 +381,7 @@ module acc_controller #(
         if (dst_we) begin
             if (cur) buf_a[dst_waddr] <= dst_wdata;
             else     buf_b[dst_waddr] <= dst_wdata;
-            if (dst_waddr >= BUF_AW'(BUF_BYTES-1)) proto_err <= 1'b1;
+            if (dst_waddr >= BUF_AW'(BUF_BYTES-1)) perr_dst <= 1'b1;
         end
     end
 
@@ -374,6 +406,32 @@ module acc_controller #(
         .o_vld(conv_o_vld), .o_rdy(1'b1),
         .o_ch(conv_o_ch), .o_y(conv_o_y), .o_x(conv_o_x), .o_acc(conv_o_acc)
     );
+
+    // tssc conv engine (ASU + BSMAC), selected by l_tssc per layer
+    generate
+    if (TSSC_EN) begin : g_tssc
+        tssc_conv_engine #(.IN_AW(26), .W_AW(24), .B_AW(10)) u_tssc_conv (
+            .clk(clk), .rst_n(rst_n),
+            .start(tssc_start), .busy(tssc_busy), .done(tssc_done),
+            .cfg_ci(l_ci), .cfg_co(l_co), .cfg_h(l_h), .cfg_w(l_w),
+            .in_addr(tssc_in_addr), .in_data(eng_rd_data),
+            .w_addr(tssc_w_addr), .w_data(w_data),
+            .b_addr(tssc_b_addr), .b_data(b_data),
+            .o_vld(tssc_o_vld), .o_rdy(1'b1),
+            .o_ch(tssc_o_ch), .o_y(tssc_o_y), .o_x(tssc_o_x), .o_acc(tssc_o_acc)
+        );
+    end else begin : g_tssc_unused
+        // tie off when not instantiated
+        assign tssc_done     = 1'b0;
+        assign tssc_o_vld    = 1'b0;
+        assign tssc_o_ch     = 16'd0;
+        assign tssc_o_y      = 16'd0;
+        assign tssc_o_x      = 16'd0;
+        assign tssc_o_acc    = 32'sd0;
+        assign tssc_in_addr  = 26'd0;
+        assign tssc_w_addr   = 24'd0;
+    end
+    endgenerate
 
     // fc engine
     fc_engine #(.WB(8), .I_AW(16), .W_AW(28), .B_AW(12)) u_fc (
