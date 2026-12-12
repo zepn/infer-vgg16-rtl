@@ -1,0 +1,93 @@
+onerror {resume}
+quietly WaveActivateNextPane {} 0
+add wave -noupdate -divider {=== TB ===}
+add wave -noupdate -radix hexadecimal /tb_tssc/NUM_GROUPS
+add wave -noupdate -radix hexadecimal /tb_tssc/clk
+add wave -noupdate -radix hexadecimal /tb_tssc/rst_n
+add wave -noupdate -radix hexadecimal /tb_tssc/start
+add wave -noupdate -radix hexadecimal /tb_tssc/act_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/vli_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/bli_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/bp_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/act_rom
+add wave -noupdate -radix hexadecimal /tb_tssc/vli_rom
+add wave -noupdate -radix hexadecimal /tb_tssc/bli_rom
+add wave -noupdate -radix hexadecimal /tb_tssc/bp_rom
+add wave -noupdate -radix hexadecimal /tb_tssc/golden_meta
+add wave -noupdate -radix hexadecimal /tb_tssc/done
+add wave -noupdate -radix hexadecimal /tb_tssc/psum_valid
+add wave -noupdate -radix hexadecimal /tb_tssc/psum_out
+add wave -noupdate -radix hexadecimal /tb_tssc/skipped_col_cnt
+add wave -noupdate -radix hexadecimal /tb_tssc/cyc
+add wave -noupdate -radix hexadecimal /tb_tssc/start_cyc
+add wave -noupdate -radix hexadecimal /tb_tssc/end_cyc
+add wave -noupdate -divider {=== DUT ===}
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/GRP_AW
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/BP_AW
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/S_IDLE
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/S_FETCH_GRP
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/S_FETCH_SGN
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/S_RUN_COLS
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/S_DONE
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/clk
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/rst_n
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/start
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/num_groups
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/base_m0
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/base_m1
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/base_m2
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/base_sign
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/act_grp_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/act_grp_data
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/vli_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/vli_data
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/bli_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/bli_data
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/bp_addr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/bp_data
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/done
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/psum_valid
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/psum_out
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/skipped_col_cnt
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/asu_act_out
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_wr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_rd
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_clr
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_dout
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_full
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/fifo_empty
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/pe_clear
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/pe_col_valid
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/pe_shift
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/sign_reg
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/state
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/grp_cnt
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/cur_bli
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/rem_mag_mask
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/ptr_m0
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/ptr_m1
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/ptr_m2
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/ptr_sign
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/has_m0
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/has_m1
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/has_m2
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/any_mag
+add wave -noupdate -radix hexadecimal /tb_tssc/dut/next_j
+TreeUpdate [SetDefaultTree]
+WaveRestoreCursors {{Cursor 1} {0 ps} 0}
+quietly wave cursor active 0
+configure wave -namecolwidth 156
+configure wave -valuecolwidth 129
+configure wave -justifyvalue left
+configure wave -signalnamewidth 1
+configure wave -snapdistance 10
+configure wave -datasetprefix 0
+configure wave -rowmargin 4
+configure wave -childrowmargin 2
+configure wave -gridoffset 0
+configure wave -gridperiod 1
+configure wave -griddelta 40
+configure wave -timeline 0
+configure wave -timelineunits ps
+update
+WaveRestoreZoom {0 ps} {23545 ps}

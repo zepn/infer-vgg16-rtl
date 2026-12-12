@@ -59,10 +59,10 @@ module tb_fc;
     end
 
     initial begin
-        $readmemh("../../RTL_Parameter/gen/fc_input.mem", input_mem);
-        $readmemh("../../RTL_Parameter/gen/fc_weights.mem", weight_mem);
-        $readmemh("../../RTL_Parameter/gen/fc_bias.mem", bias_mem);
-        $readmemh("../../RTL_Parameter/gen/fc_golden.mem", golden);
+        $readmemh("../../RTL_Parameter/baseline/gen/fc_input.mem", input_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/fc_weights.mem", weight_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/fc_bias.mem", bias_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/fc_golden.mem", golden);
 
         cfg_ni = 16'd64; cfg_no = 16'd16;
         rst_n = 0; start = 0;

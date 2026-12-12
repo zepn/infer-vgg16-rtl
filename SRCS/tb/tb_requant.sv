@@ -19,7 +19,7 @@ module tb_requant;
     integer sh, rl;
 
     initial begin
-        fd = $fopen("../../RTL_Parameter/gen/requant_vectors.txt", "r");
+        fd = $fopen("../../RTL_Parameter/baseline/gen/requant_vectors.txt", "r");
         if (fd == 0) begin
             $display("FAIL: cannot open gen/requant_vectors.txt");
             $finish;

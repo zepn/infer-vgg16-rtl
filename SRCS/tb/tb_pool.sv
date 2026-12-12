@@ -66,8 +66,8 @@ module tb_pool;
     assign out_rdy  = 1'b1;
 
     initial begin
-        $readmemh("../../RTL_Parameter/gen/pool_input.mem", in_mem);
-        $readmemh("../../RTL_Parameter/gen/pool_golden.mem", golden);
+        $readmemh("../../RTL_Parameter/baseline/gen/pool_input.mem", in_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/pool_golden.mem", golden);
         cfg_h = PH; cfg_w = PW;
         start = 0;
         repeat (3) @(negedge clk);

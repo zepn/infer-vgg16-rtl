@@ -103,14 +103,14 @@ module tb_conv;
     endtask
 
     initial begin
-        $readmemh("../../RTL_Parameter/gen/conv1_input.mem", input_mem);
-        $readmemh("../../RTL_Parameter/gen/conv1_golden.mem", golden);
-        $readmemh("../../RTL_Parameter/20261207T122732547426Z/conv1_weights.mem", weight_mem);
-        $readmemh("../../RTL_Parameter/20261207T122732547426Z/conv1_bias.mem", bias_mem);
-        $readmemh("../../RTL_Parameter/gen/conv_small_input.mem", s_input);
-        $readmemh("../../RTL_Parameter/gen/conv_small_weights.mem", s_weight);
-        $readmemh("../../RTL_Parameter/gen/conv_small_bias.mem", s_bias);
-        $readmemh("../../RTL_Parameter/gen/conv_small_golden.mem", s_golden);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv1_input.mem", input_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv1_golden.mem", golden);
+        $readmemh("../../RTL_Parameter/baseline/20261207T122732547426Z/conv1_weights.mem", weight_mem);
+        $readmemh("../../RTL_Parameter/baseline/20261207T122732547426Z/conv1_bias.mem", bias_mem);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv_small_input.mem", s_input);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv_small_weights.mem", s_weight);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv_small_bias.mem", s_bias);
+        $readmemh("../../RTL_Parameter/baseline/gen/conv_small_golden.mem", s_golden);
 
         rst_n = 0; start = 0;
         repeat (3) @(negedge clk);

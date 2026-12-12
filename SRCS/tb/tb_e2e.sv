@@ -225,18 +225,18 @@ module tb_e2e;
     initial begin
         log_fd = $fopen("tb_e2e_verify.log", "w");
 
-        $readmemh("../../RTL_Parameter/gen/e2e_input.mem", e2e_input);
-        $readmemh("../../RTL_Parameter/gen/e2e_golden.mem", e2e_golden);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv0_weights.mem", w0);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv0_bias.mem", b0);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv1_weights.mem", w1);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv1_bias.mem", b1);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv3_weights.mem", w3);
-        $readmemh("../../RTL_Parameter/gen/e2e_conv3_bias.mem", b3);
-        $readmemh("../../RTL_Parameter/gen/e2e_fc5_weights.mem", w5);
-        $readmemh("../../RTL_Parameter/gen/e2e_fc5_bias.mem", b5);
-        $readmemh("../../RTL_Parameter/gen/e2e_fc6_weights.mem", w6);
-        $readmemh("../../RTL_Parameter/gen/e2e_fc6_bias.mem", b6);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_input.mem", e2e_input);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_golden.mem", e2e_golden);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv0_weights.mem", w0);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv0_bias.mem", b0);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv1_weights.mem", w1);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv1_bias.mem", b1);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv3_weights.mem", w3);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_conv3_bias.mem", b3);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_fc5_weights.mem", w5);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_fc5_bias.mem", b5);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_fc6_weights.mem", w6);
+        $readmemh("../../RTL_Parameter/baseline/gen/e2e_fc6_bias.mem", b6);
 
         for (i = 0; i < NUM_LAYERS; i = i + 1) begin
             layer_start_cyc[i] = 0;
