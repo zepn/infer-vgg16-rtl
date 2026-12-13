@@ -58,7 +58,7 @@ module acc_controller #(
     input  wire [BUF_AW-1:0] ld_addr,
     input  wire [7:0]   ld_data,
 
-    // result read port (final buffer, combinational)
+    // result read port (final buffer, 1-cycle sync BRAM)
     input  wire [BUF_AW-1:0] rd_addr,
     output wire [7:0]   rd_data,
     output reg  [31:0]  out_size,
@@ -87,34 +87,35 @@ module acc_controller #(
     // 8-bit: VGG16 has 13 conv + 5 pool + 3 fc = 21 layer entries
     reg [7:0] layer_idx;
     reg [7:0] num_layers;
-    wire [31:0] cur_layer = cfg_regs[1 + 6*layer_idx];       // base+0: op/relu/byp
-    wire [31:0] cur_dims  = cfg_regs[1 + 6*layer_idx + 1];   // base+1: ci/co
 
     // ---------------- activation buffers (ping-pong) ----------------
-    reg [7:0] buf_a [0:BUF_BYTES-1];
-    reg [7:0] buf_b [0:BUF_BYTES-1];
+    (* ram_style = "block" *) reg [7:0] buf_a [0:BUF_BYTES-1];
+    (* ram_style = "block" *) reg [7:0] buf_b [0:BUF_BYTES-1];
+    reg [7:0] buf_a_rdata;
+    reg [7:0] buf_b_rdata;
 
     reg cur;             // 0: src=A dst=B ; 1: src=B dst=A
 
     localparam [2:0] S_IDLE      = 3'd0,
-                     S_SETUP     = 3'd1,
-                     S_RUN       = 3'd2,
-                     S_POOL      = 3'd3,
-                     S_LAYER_END = 3'd4,
-                     S_DONE      = 3'd5;
+                     S_LOAD_CFG  = 3'd1,
+                     S_SETUP     = 3'd2,
+                     S_RUN       = 3'd3,
+                     S_POOL      = 3'd4,
+                     S_LAYER_END = 3'd5,
+                     S_DONE      = 3'd6;
     reg [2:0] state;
 
-    // decoded current-layer config
-    wire [2:0]  op       = cur_layer[2:0];
-    wire        relu     = cur_layer[3];
-    wire        req_byp  = cur_layer[4];
-    wire        l_tssc   = cur_layer[5];  // 1: route CONV to tssc_conv_engine
-    wire [15:0] l_ci     = cur_dims[15:0];
-    wire [15:0] l_co     = cur_dims[31:16];
-    wire [15:0] l_h      = cfg_regs[1 + 6*layer_idx + 2][15:0];
-    wire [15:0] l_w      = cfg_regs[1 + 6*layer_idx + 2][31:16];
-    wire [31:0] l_mult   = cfg_regs[1 + 6*layer_idx + 3];
-    wire [5:0]  l_shift  = cfg_regs[1 + 6*layer_idx + 4][5:0];
+    // decoded current-layer config (latched in S_LOAD_CFG)
+    reg [2:0]  op;
+    reg        relu;
+    reg        req_byp;
+    reg        l_tssc;  // 1: route CONV to tssc_conv_engine
+    reg [15:0] l_ci;
+    reg [15:0] l_co;
+    reg [15:0] l_h;
+    reg [15:0] l_w;
+    reg [31:0] l_mult;
+    reg [5:0]  l_shift;
 
     // ---------------- engine interface nets (declared before use) ----------------
     // conv engine
@@ -173,7 +174,6 @@ module acc_controller #(
     // ---------------- engine read path (source buffer) ----------------
     wire [BUF_AW-1:0] eng_rd_addr = (op == OP_FC) ? fc_i_addr[BUF_AW-1:0]
                                                   : conv_in_addr_m[BUF_AW-1:0];
-    wire [7:0] eng_rd_data = cur ? buf_b[eng_rd_addr] : buf_a[eng_rd_addr];
 
     // ---------------- weight/bias port mux ----------------
     always @(*) begin
@@ -183,12 +183,10 @@ module acc_controller #(
     assign b_addr = (op == OP_FC) ? fc_b_addr
                                   : {{(B_AW-10){1'b0}}, conv_b_addr};
 
-    // ---------------- result read port ----------------
-    assign rd_data = cur ? buf_b[rd_addr] : buf_a[rd_addr];
-
     // ---------------- pool sequencing ----------------
     localparam [1:0] PS_IDLE = 2'd0, PS_FEED = 2'd1, PS_WAIT = 2'd2;
     reg [1:0]  pool_state;
+    reg        pool_rd_vld;
     reg [15:0] pool_plane;      // current input plane index
     reg [15:0] pool_pix;        // accepted input pixels in current plane
     reg [15:0] pool_oi;         // accepted output pixels in current plane
@@ -210,8 +208,19 @@ module acc_controller #(
                               + {16'd0, pool_oi};
     wire [BUF_AW-1:0] pool_src_addr = pool_src_full[BUF_AW-1:0];
     wire [BUF_AW-1:0] pool_dst_addr = pool_dst_full[BUF_AW-1:0];
-    assign pool_in_vld  = (pool_state == PS_FEED);
-    assign pool_in_data = cur ? buf_b[pool_src_addr] : buf_a[pool_src_addr];
+
+    // ---------------- unified single-port sync BRAM read ----------------
+    wire [BUF_AW-1:0] buf_rd_addr = (!busy)           ? rd_addr :
+                                    (state == S_POOL) ? pool_src_addr :
+                                                        eng_rd_addr;
+    wire [7:0] buf_rdata = cur ? buf_b_rdata : buf_a_rdata;
+    
+    wire [7:0] eng_rd_data;
+
+    assign eng_rd_data  = buf_rdata;
+    assign rd_data      = buf_rdata;
+    assign pool_in_vld  = pool_rd_vld;
+    assign pool_in_data = buf_rdata;
 
     // ---------------- dst write mux ----------------
     wire [31:0] conv_dst_full = (({16'd0, conv_o_ch_m} * {16'd0, l_h})
@@ -252,10 +261,9 @@ module acc_controller #(
             out_size <= 0; perr_ld <= 1'b0; perr_dst <= 1'b0;
             conv_start <= 1'b0; fc_start <= 1'b0; pool_start <= 1'b0;
             tssc_start <= 1'b0;
-            pool_state <= PS_IDLE;
+            pool_state <= PS_IDLE; pool_rd_vld <= 1'b0;
             pool_plane <= 0; pool_pix <= 0; pool_oi <= 0;
             pool_oy <= 0; pool_ox <= 0;
-            pool_plane_w <= 0; pool_ow <= 0;
         end else begin
             done <= 1'b0;
             conv_start <= 1'b0;
@@ -283,8 +291,21 @@ module acc_controller #(
                         busy <= 1'b1;
                         cur <= 1'b0;
                         layer_idx <= 0;
-                        state <= S_SETUP;
+                        state <= S_LOAD_CFG;
                     end
+                end
+                S_LOAD_CFG: begin
+                    op      <= cfg_regs[1 + 6*layer_idx][2:0];
+                    relu    <= cfg_regs[1 + 6*layer_idx][3];
+                    req_byp <= cfg_regs[1 + 6*layer_idx][4];
+                    l_tssc  <= cfg_regs[1 + 6*layer_idx][5];
+                    l_ci    <= cfg_regs[1 + 6*layer_idx + 1][15:0];
+                    l_co    <= cfg_regs[1 + 6*layer_idx + 1][31:16];
+                    l_h     <= cfg_regs[1 + 6*layer_idx + 2][15:0];
+                    l_w     <= cfg_regs[1 + 6*layer_idx + 2][31:16];
+                    l_mult  <= cfg_regs[1 + 6*layer_idx + 3];
+                    l_shift <= cfg_regs[1 + 6*layer_idx + 4][5:0];
+                    state   <= S_SETUP;
                 end
                 S_SETUP: begin
                     if (op == OP_CONV) begin
@@ -298,8 +319,7 @@ module acc_controller #(
                         // pool setup: plane 0
                         pool_plane <= 0; pool_pix <= 0; pool_oi <= 0;
                         pool_oy <= 0; pool_ox <= 0;
-                        pool_plane_w <= l_h * l_w;
-                        pool_ow <= (l_h >> 1) * (l_w >> 1);
+                        pool_rd_vld <= 1'b0;
                         pool_state <= PS_FEED;
                         pool_start <= 1'b1;
                         state <= S_POOL;
@@ -312,7 +332,10 @@ module acc_controller #(
                 S_POOL: begin
                     case (pool_state)
                         PS_FEED: begin
-                            if (pool_in_vld && pool_in_rdy) begin
+                            if (!pool_rd_vld) begin
+                                pool_rd_vld <= 1'b1;
+                            end else if (pool_in_rdy) begin
+                                pool_rd_vld <= 1'b0;
                                 if (pool_pix == pool_plane_w - 16'd1) begin
                                     pool_state <= PS_WAIT;
                                 end else begin
@@ -342,6 +365,7 @@ module acc_controller #(
                                     pool_oi <= 0;
                                     pool_oy <= 0;
                                     pool_ox <= 0;
+                                    pool_rd_vld <= 1'b0;
                                     pool_state <= PS_FEED;
                                     pool_start <= 1'b1;
                                 end
@@ -364,7 +388,7 @@ module acc_controller #(
                         state <= S_DONE;
                     end else begin
                         layer_idx <= layer_idx + 8'd1;
-                        state <= S_SETUP;
+                        state <= S_LOAD_CFG;
                     end
                 end
                 S_DONE: begin
@@ -377,7 +401,7 @@ module acc_controller #(
         end
     end
 
-    // dst, load, config writes (비동기 리셋 제거 + buf_a 단일 쓰기 포트로 통합)
+    // dst, load, config writes (비동기 리셋 제거 + buf_a/b 동기식 BRAM 포트)
     wire              buf_a_we    = ld_en || (dst_we && cur);
     wire [BUF_AW-1:0] buf_a_waddr = ld_en ? ld_addr : dst_waddr;
     wire [7:0]        buf_a_wdata = ld_en ? ld_data : dst_wdata;
@@ -390,9 +414,16 @@ module acc_controller #(
         if (buf_a_we) begin
             buf_a[buf_a_waddr] <= buf_a_wdata;
         end
+        buf_a_rdata <= buf_a[buf_rd_addr];
 
         if (dst_we && !cur) begin
             buf_b[dst_waddr] <= dst_wdata;
+        end
+        buf_b_rdata <= buf_b[buf_rd_addr];
+
+        if (state == S_SETUP && op != OP_CONV && op != OP_FC) begin
+            pool_plane_w <= l_h * l_w;
+            pool_ow      <= (l_h >> 1) * (l_w >> 1);
         end
     end
 

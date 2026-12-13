@@ -1,0 +1,153 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date: 12/13/2026 12:59:30 PM
+-- Design Name: 
+-- Module Name: acc_controller_wrapper - struct
+-- Project Name: 
+-- Target Devices: 
+-- Tool Versions: 
+-- Description: 
+-- 
+-- Dependencies: 
+-- 
+-- Revision:
+-- Revision 0.01 - File Created
+-- Additional Comments:
+-- 
+----------------------------------------------------------------------------------
+
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx leaf cells in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity acc_controller_wrapper is
+generic (
+    MAX_LAYERS      : integer := 32;  -- VGG16 needs 21 entries (13 conv + 5 pool + 3 fc)
+    BUF_AW          : integer := 14;  -- buffer size = 2^BUF_AW bytes
+    W_AW            : integer := 28;  -- weight ROM address width
+    B_AW            : integer := 12;  -- bias ROM address width
+    TSSC_EN         : integer := 1    -- 1: instantiate tssc_conv_engine alongside conv_engine
+);
+port (
+    clk             : in  std_logic;
+    rst_n           : in  std_logic;
+
+    start           : in  std_logic;
+    busy            : out std_logic;
+    done            : out std_logic;
+
+    cfg_wren        : in  std_logic;
+    cfg_addr        : in  std_logic_vector(15 downto 0);
+    cfg_wdata       : in  std_logic_vector(31 downto 0);
+
+    ld_en           : in  std_logic;
+    ld_addr         : in  std_logic_vector(BUF_AW-1 downto 0);
+    ld_data         : in  std_logic_vector( 7 downto 0);
+
+    rd_addr         : in  std_logic_vector(BUF_AW-1 downto 0);
+    rd_data         : out std_logic_vector( 7 downto 0);
+    out_size        : out std_logic_vector(31 downto 0);
+
+    w_addr          : out std_logic_vector(W_AW-1 downto 0);
+    w_data          : in  std_logic_vector( 7 downto 0);
+    b_addr          : out std_logic_vector(B_AW-1 downto 0);
+    b_data          : in  std_logic_vector(31 downto 0);
+
+    proto_err       : out std_logic
+);
+end acc_controller_wrapper;
+
+architecture struct of acc_controller_wrapper is
+
+    -- Componets
+    component acc_controller is
+    generic (
+        MAX_LAYERS      : integer := 32;  -- VGG16 needs 21 entries (13 conv + 5 pool + 3 fc)
+        BUF_AW          : integer := 14;  -- buffer size = 2^BUF_AW bytes
+        W_AW            : integer := 28;  -- weight ROM address width
+        B_AW            : integer := 12;  -- bias ROM address width
+        TSSC_EN         : integer := 1    -- 1: instantiate tssc_conv_engine alongside conv_engine
+    );
+    port (
+        clk             : in  std_logic;
+        rst_n           : in  std_logic;
+
+        start           : in  std_logic;
+        busy            : out std_logic;
+        done            : out std_logic;
+
+        -- config write port
+        cfg_wren        : in  std_logic;
+        cfg_addr        : in  std_logic_vector(15 downto 0);
+        cfg_wdata       : in  std_logic_vector(31 downto 0);
+
+        -- input load port (writes buffer A, CHW raster)
+        ld_en           : in  std_logic;
+        ld_addr         : in  std_logic_vector(BUF_AW-1 downto 0);
+        ld_data         : in  std_logic_vector( 7 downto 0);
+
+        -- result read port (final buffer, combinational)
+        rd_addr         : in  std_logic_vector(BUF_AW-1 downto 0);
+        rd_data         : out std_logic_vector( 7 downto 0);
+        out_size        : out std_logic_vector(31 downto 0);
+
+        -- external weight / bias ROM ports (zero latency)
+        w_addr          : out std_logic_vector(W_AW-1 downto 0);
+        w_data          : in  std_logic_vector( 7 downto 0);
+        b_addr          : out std_logic_vector(B_AW-1 downto 0);
+        b_data          : in  std_logic_vector(31 downto 0);
+
+        proto_err       : out std_logic  -- set on buffer/address protocol violation
+    );
+    end component acc_controller;
+
+begin
+
+    u_acc_controller : acc_controller
+    generic map (
+        MAX_LAYERS      => MAX_LAYERS,
+        BUF_AW          => BUF_AW    ,
+        W_AW            => W_AW      ,
+        B_AW            => B_AW      ,
+        TSSC_EN         => TSSC_EN   
+    )
+    port map (
+        clk             => clk      ,
+        rst_n           => rst_n    ,
+                                    
+        start           => start    ,
+        busy            => busy     ,
+        done            => done     ,
+                                    
+        cfg_wren        => cfg_wren ,
+        cfg_addr        => cfg_addr ,
+        cfg_wdata       => cfg_wdata,
+                                    
+        ld_en           => ld_en    ,
+        ld_addr         => ld_addr  ,
+        ld_data         => ld_data  ,
+                                    
+        rd_addr         => rd_addr  ,
+        rd_data         => rd_data  ,
+        out_size        => out_size ,
+                                    
+        w_addr          => w_addr   ,
+        w_data          => w_data   ,
+        b_addr          => b_addr   ,
+        b_data          => b_data   ,
+                                    
+        proto_err       => proto_err
+    );
+
+end struct;

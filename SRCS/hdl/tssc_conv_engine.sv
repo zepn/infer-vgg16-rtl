@@ -49,7 +49,7 @@ module tssc_conv_engine #(
     input  wire [15:0] cfg_h,
     input  wire [15:0] cfg_w,
 
-    // input activation ROM (zero latency), CHW raster
+    // input activation ROM (1-cycle sync BRAM), CHW raster
     output wire [IN_AW-1:0] in_addr,
     input  wire signed [7:0] in_data,
 
@@ -133,36 +133,27 @@ module tssc_conv_engine #(
         .res      (bsmac_res)
     );
 
-    // ---------------- address generation ----------------
-    // weight base for current (o, k, g); 11 bytes per group
-    wire [31:0] w_base = (((({16'd0, oc} * 9) + {16'd0, kc}) * ng + {16'd0, grp_c})) * 11;
-
+    // ---------------- address generation (pipelined) ----------------
     // metadata byte fetch counter (declared before use: vlog requires it)
     reg [3:0] meta_cnt;   // 0..10 which metadata byte we are reading
 
-    // activation address for the current tap and the channel-group window.
     // For kernel position kc: ky = kc/3, kx = kc%3, minus 1 for pad offset.
     wire [15:0] ky_u = kc / 3;
     wire [15:0] kx_u = kc % 3;
-    wire signed [16:0] yi_c = {1'b0, yc} + {15'd0, ky_u} - 17'd1;
-    wire signed [16:0] xi_c = {1'b0, xc} + {15'd0, kx_u} - 17'd1;
-    wire in_range = (yi_c >= 0) && (yi_c < $signed({1'b0, cfg_h})) &&
-                    (xi_c >= 0) && (xi_c < $signed({1'b0, cfg_w}));
 
-    // base activation address for group grp_c channel 0 at this tap
-    wire [31:0] act_base = ({16'd0, grp_c} * 16 * cfg_h * cfg_w)
-                         + ({16'd0, yi_c[15:0]}) * cfg_w
-                         + {16'd0, xi_c[15:0]};
+    reg [31:0] act_stride_r;
+    reg [31:0] grp_off_r;
+    reg [31:0] row_off_r;
+    reg [31:0] act_base_r;
+    reg signed [16:0] yi_r, xi_r;
+    reg        in_range_r;
 
-    // CHW layout: channel c of the group sits at c*H*W inside the group
-    // window, so the 16 activations of one (yi,xi) tap are strided by H*W.
-    wire [31:0] act_stride = cfg_h * cfg_w;
-    assign in_addr = (state == S_ACT) ?
-        (act_base + {16'd0, act_cnt} * act_stride) : {IN_AW{1'b0}};
+    reg [IN_AW-1:0] act_addr_r;
+    reg [W_AW-1:0]  w_addr_r;
+    reg [W_AW-1:0]  oc_w_base;
 
-    // Sequential 10-byte metadata fetch: byte i at w_base + i
-    assign w_addr = (state == S_GRP) ? (w_base + {20'd0, meta_cnt})
-                                     : {W_AW{1'b0}};
+    assign in_addr = (state == S_ACT) ? act_addr_r : {IN_AW{1'b0}};
+    assign w_addr  = (state == S_GRP) ? w_addr_r   : {W_AW{1'b0}};
 
     assign b_addr = oc[B_AW-1:0];
     assign o_acc  = acc;
@@ -223,9 +214,9 @@ module tssc_conv_engine #(
                         state <= S_ACT;
                     end
                 end
-                // fetch 16 activations for this group (zero if out of range)
+                // fetch 16 activations for this group (+1 cycle for sync BRAM latency)
                 S_ACT: begin
-                    if (act_cnt == 16-1) begin
+                    if (act_cnt == 5'd16) begin
                         state <= S_MAC;
                     end else begin
                         act_cnt <= act_cnt + 1'b1;
@@ -284,11 +275,50 @@ module tssc_conv_engine #(
         end
     end
 
-    // act_win 업데이트 (비동기 리셋 제거)
+    // 주소/오프셋 파이프라인 (비동기 리셋 제거 -> DSP MREG/PREG 패킹)
     always @(posedge clk) begin
-        if (state == S_ACT) begin
-            if (in_range) act_win[act_cnt] <= in_data;
-            else          act_win[act_cnt] <= 8'sd0;
+        if (state == S_IDLE && start) begin
+            act_stride_r <= cfg_h * cfg_w;
+            w_addr_r     <= {W_AW{1'b0}};
+            oc_w_base    <= {W_AW{1'b0}};
+        end else if (state == S_INIT) begin
+            if (yc == 16'd0 && xc == 16'd0) begin
+                oc_w_base <= w_addr_r;
+            end else begin
+                w_addr_r  <= oc_w_base;
+            end
+        end else if (state == S_GRP) begin
+            w_addr_r <= w_addr_r + 1'b1;
+
+            case (meta_cnt)
+                4'd0: begin
+                    yi_r      <= $signed({1'b0, yc}) + $signed({15'd0, ky_u}) - 17'sd1;
+                    xi_r      <= $signed({1'b0, xc}) + $signed({15'd0, kx_u}) - 17'sd1;
+                    grp_off_r <= ({16'd0, grp_c} << 4) * act_stride_r;
+                end
+                4'd1: begin
+                    in_range_r <= (yi_r >= 17'sd0) && (yi_r < $signed({1'b0, cfg_h})) &&
+                                  (xi_r >= 17'sd0) && (xi_r < $signed({1'b0, cfg_w}));
+                    row_off_r  <= {16'd0, yi_r[15:0]} * cfg_w;
+                end
+                4'd2: begin
+                    act_base_r <= grp_off_r + row_off_r + {16'd0, xi_r[15:0]};
+                end
+                4'd10: begin
+                    act_addr_r <= act_base_r[IN_AW-1:0];
+                end
+                default: ;
+            endcase
+        end else if (state == S_ACT) begin
+            act_addr_r <= act_addr_r + act_stride_r[IN_AW-1:0];
+        end
+    end
+
+    // act_win 업데이트 (비동기 리셋 제거, 1클럭 BRAM 지연 반영)
+    always @(posedge clk) begin
+        if (state == S_ACT && act_cnt >= 5'd1) begin
+            if (in_range_r) act_win[act_cnt - 5'd1] <= in_data;
+            else            act_win[act_cnt - 5'd1] <= 8'sd0;
         end
     end
 endmodule
