@@ -1,0 +1,1151 @@
+
+*** Running vivado
+    with args -log design_1_acc_controller_axi_w_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_acc_controller_axi_w_0_0.tcl
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec 13 16:23:40 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_acc_controller_axi_w_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/run/media/aruyu/D512/tools/Xilinx/2025.2/data/ip'.
+Command: synth_design -top design_1_acc_controller_axi_w_0_0 -part xczu7ev-ffvc1156-2-e -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 235697
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2994.930 ; gain = 147.688 ; free physical = 1359 ; free virtual = 12090
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_1_acc_controller_axi_w_0_0' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:100]
+	Parameter MAX_LAYERS bound to: 32 - type: integer 
+	Parameter BUF_AW bound to: 14 - type: integer 
+	Parameter W_AW bound to: 28 - type: integer 
+	Parameter B_AW bound to: 12 - type: integer 
+	Parameter TSSC_EN bound to: 1 - type: integer 
+	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_S_AXI_ADDR_WIDTH bound to: 18 - type: integer 
+	Parameter C_M_AXI_ADDR_WIDTH bound to: 32 - type: integer 
+	Parameter C_M_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_M_AXI_ID_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'acc_controller_axi_wrapper' declared at '/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:17' bound to instance 'U0' of component 'acc_controller_axi_wrapper' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:221]
+INFO: [Synth 8-638] synthesizing module 'acc_controller_axi_wrapper' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:92]
+INFO: [Synth 8-113] binding component instance 'u_core_bufgce' to cell 'BUFGCE' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:309]
+INFO: [Synth 8-226] default block is never used [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:520]
+	Parameter MAX_LAYERS bound to: 32 - type: integer 
+	Parameter BUF_AW bound to: 14 - type: integer 
+	Parameter W_AW bound to: 28 - type: integer 
+	Parameter B_AW bound to: 12 - type: integer 
+	Parameter TSSC_EN bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'acc_controller' declared at '/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37' bound to instance 'u_acc_controller' of component 'acc_controller' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:672]
+INFO: [Synth 8-6157] synthesizing module 'acc_controller' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37]
+INFO: [Synth 8-6157] synthesizing module 'tssc_conv_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:35]
+INFO: [Synth 8-6157] synthesizing module 'asu' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/asu.sv:17]
+INFO: [Synth 8-6155] done synthesizing module 'asu' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/asu.sv:17]
+INFO: [Synth 8-6157] synthesizing module 'bsmac' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/bsmac.sv:23]
+INFO: [Synth 8-6155] done synthesizing module 'bsmac' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/bsmac.sv:23]
+INFO: [Synth 8-6155] done synthesizing module 'tssc_conv_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:35]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:381]
+INFO: [Synth 8-6157] synthesizing module 'requant_unit' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/requant_unit.sv:13]
+INFO: [Synth 8-6155] done synthesizing module 'requant_unit' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/requant_unit.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'conv_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:22]
+INFO: [Synth 8-6155] done synthesizing module 'conv_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:22]
+INFO: [Synth 8-6157] synthesizing module 'fc_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/fc_engine.sv:14]
+INFO: [Synth 8-6155] done synthesizing module 'fc_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/fc_engine.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'pool2x2' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:24]
+INFO: [Synth 8-226] default block is never used [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:79]
+INFO: [Synth 8-6155] done synthesizing module 'pool2x2' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:24]
+INFO: [Synth 8-6155] done synthesizing module 'acc_controller' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37]
+INFO: [Synth 8-256] done synthesizing module 'acc_controller_axi_wrapper' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:92]
+INFO: [Synth 8-256] done synthesizing module 'design_1_acc_controller_axi_w_0_0' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:100]
+WARNING: [Synth 8-6014] Unused sequential element grp_bli_reg was removed.  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:169]
+WARNING: [Synth 8-7137] Register op_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:298]
+WARNING: [Synth 8-7137] Register relu_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:299]
+WARNING: [Synth 8-7137] Register req_byp_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:172]
+WARNING: [Synth 8-7137] Register l_tssc_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:142]
+WARNING: [Synth 8-7137] Register l_ci_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:302]
+WARNING: [Synth 8-7137] Register l_co_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:303]
+WARNING: [Synth 8-7137] Register l_h_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:226]
+WARNING: [Synth 8-7137] Register l_w_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:206]
+WARNING: [Synth 8-7137] Register l_mult_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:306]
+WARNING: [Synth 8-7137] Register l_shift_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:307]
+WARNING: [Synth 8-4767] Trying to implement RAM 'cache_data_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:304]
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	3: Invalid write to RAM. 
+	4: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	5: Invalid write to RAM. 
+	6: Invalid write to RAM. 
+	7: No valid clock found for write to RAM. 
+WARNING: [Synth 8-13159] Potential Runtime issue for RAM 'cache_data_reg' since this is dissolved into (32768) registers bits. Consider modifying RTL as per supported RAM templates
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[2] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[2] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port M_AXI_RID[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3877.367 ; gain = 1030.125 ; free physical = 415 ; free virtual = 11155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3877.367 ; gain = 1030.125 ; free physical = 415 ; free virtual = 11156
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3877.367 ; gain = 1030.125 ; free physical = 415 ; free virtual = 11156
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3877.367 ; gain = 0.000 ; free physical = 420 ; free virtual = 11161
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4048.387 ; gain = 0.000 ; free physical = 327 ; free virtual = 11069
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.36 . Memory (MB): peak = 4048.422 ; gain = 0.000 ; free physical = 324 ; free virtual = 11067
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:29 ; elapsed = 00:00:26 . Memory (MB): peak = 4048.422 ; gain = 1201.180 ; free physical = 413 ; free virtual = 11155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:29 ; elapsed = 00:00:26 . Memory (MB): peak = 4056.391 ; gain = 1209.148 ; free physical = 413 ; free virtual = 11155
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:26 . Memory (MB): peak = 4056.391 ; gain = 1209.148 ; free physical = 413 ; free virtual = 11155
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3936] Found unconnected internal register 'act_base_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:305]
+WARNING: [Synth 8-3936] Found unconnected internal register 'row_off_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:302]
+WARNING: [Synth 8-3936] Found unconnected internal register 'grp_off_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:297]
+WARNING: [Synth 8-3936] Found unconnected internal register 'act_stride_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:281]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'tssc_conv_engine'
+WARNING: [Synth 8-3936] Found unconnected internal register 'plane_size_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:115]
+WARNING: [Synth 8-3936] Found unconnected internal register 'w_data_d_reg' and it is trimmed from '8' to '4' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:103]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'conv_engine'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'fc_engine'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'pool2x2'
+WARNING: [Synth 8-3936] Found unconnected internal register 'pool_ow_reg' and it is trimmed from '16' to '14' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:207]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'acc_controller'
+INFO: [Synth 8-802] inferred FSM for state register 'm_state_reg' in module 'acc_controller_axi_wrapper'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                         00000001 |                             0000
+                  S_INIT |                         00000010 |                             0001
+                   S_GRP |                         00000100 |                             0010
+                   S_ACT |                         00001000 |                             0011
+                   S_MAC |                         00010000 |                             0100
+                  S_NEXT |                         00100000 |                             0101
+                  S_PUSH |                         01000000 |                             0110
+                   S_FIN |                         10000000 |                             0111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'tssc_conv_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+                  S_INIT |                              011 |                              001
+                   S_MAC |                              110 |                              010
+                S_DRAIN1 |                              101 |                              011
+                S_DRAIN2 |                              100 |                              100
+                  S_PUSH |                              010 |                              101
+                   S_FIN |                              001 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'conv_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+                  S_INIT |                              001 |                              001
+                   S_MAC |                              010 |                              010
+                S_DRAIN1 |                              011 |                              011
+                S_DRAIN2 |                              100 |                              100
+                  S_PUSH |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'fc_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                               00 |                               00
+               S_COLLECT |                               01 |                               01
+                  S_EMIT |                               10 |                               10
+                   S_FIN |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'pool2x2'
+INFO: [Synth 8-6904] The RAM "acc_controller:/cfg_regs_reg" of size (depth=193 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+              S_LOAD_CFG |                              001 |                              001
+                 S_SETUP |                              010 |                              010
+                   S_RUN |                              011 |                              011
+                  S_POOL |                              100 |                              100
+             S_LAYER_END |                              101 |                              101
+                  S_DONE |                              110 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'acc_controller'
+INFO: [Synth 8-6904] The RAM "acc_controller_axi_wrapper:/cache_tag_reg" of size (depth=64 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  m_idle |                              001 |                               00
+                    m_ar |                              010 |                               01
+                     m_r |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'm_state_reg' using encoding 'one-hot' in module 'acc_controller_axi_wrapper'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:14 ; elapsed = 00:01:12 . Memory (MB): peak = 4056.391 ; gain = 1209.148 ; free physical = 383 ; free virtual = 11136
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   65 Bit       Adders := 5     
+	   2 Input   32 Bit       Adders := 2     
+	  16 Input   32 Bit       Adders := 2     
+	  18 Input   32 Bit       Adders := 1     
+	   2 Input   24 Bit       Adders := 2     
+	   3 Input   17 Bit       Adders := 4     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 30    
+	   2 Input    8 Bit       Adders := 6     
+	   2 Input    6 Bit       Adders := 1     
+	   6 Input    5 Bit       Adders := 1     
+	   5 Input    5 Bit       Adders := 1     
+	   4 Input    5 Bit       Adders := 1     
+	   3 Input    5 Bit       Adders := 1     
+	   7 Input    5 Bit       Adders := 1     
+	   8 Input    5 Bit       Adders := 1     
+	   9 Input    5 Bit       Adders := 1     
+	  10 Input    5 Bit       Adders := 1     
+	  11 Input    5 Bit       Adders := 1     
+	  12 Input    5 Bit       Adders := 1     
+	  13 Input    5 Bit       Adders := 1     
+	  14 Input    5 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 4     
+	   3 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	               64 Bit    Registers := 1     
+	               48 Bit    Registers := 2     
+	               32 Bit    Registers := 11    
+	               26 Bit    Registers := 2     
+	               24 Bit    Registers := 5     
+	               18 Bit    Registers := 1     
+	               17 Bit    Registers := 3     
+	               16 Bit    Registers := 32    
+	               14 Bit    Registers := 1     
+	                8 Bit    Registers := 4123  
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 48    
++---Multipliers : 
+	              16x32  Multipliers := 2     
++---RAMs : 
+	             128K Bit	(16384 X 8 bit)          RAMs := 2     
+	             128K Bit	(4096 X 32 bit)          RAMs := 1     
+	               6K Bit	(193 X 32 bit)          RAMs := 1     
+	             1024 Bit	(64 X 16 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 4     
+	   3 Input   64 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 4     
+	   2 Input   32 Bit        Muxes := 72    
+	   3 Input   32 Bit        Muxes := 1     
+	   5 Input   32 Bit        Muxes := 1     
+	   8 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 1     
+	   7 Input   32 Bit        Muxes := 1     
+	   2 Input   28 Bit        Muxes := 2     
+	   2 Input   26 Bit        Muxes := 3     
+	   2 Input   24 Bit        Muxes := 7     
+	   8 Input   24 Bit        Muxes := 1     
+	   2 Input   18 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 12    
+	  11 Input   16 Bit        Muxes := 2     
+	   8 Input   16 Bit        Muxes := 5     
+	   7 Input   16 Bit        Muxes := 11    
+	   6 Input   16 Bit        Muxes := 2     
+	   4 Input   16 Bit        Muxes := 1     
+	   3 Input   16 Bit        Muxes := 3     
+	   2 Input   14 Bit        Muxes := 6     
+	   3 Input   14 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 22    
+	   8 Input    8 Bit        Muxes := 1     
+	   7 Input    8 Bit        Muxes := 1     
+	   3 Input    8 Bit        Muxes := 1     
+	   8 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 11    
+	   3 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 2     
+	   7 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 6     
+	   6 Input    3 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 9     
+	   4 Input    2 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 1     
+	   7 Input    2 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 42    
+	   2 Input    1 Bit        Muxes := 154   
+	   5 Input    1 Bit        Muxes := 14    
+	  11 Input    1 Bit        Muxes := 2     
+	   4 Input    1 Bit        Muxes := 19    
+	   8 Input    1 Bit        Muxes := 16    
+	   7 Input    1 Bit        Muxes := 39    
+	   6 Input    1 Bit        Muxes := 11    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+
+*** Running vivado
+    with args -log design_1_acc_controller_axi_w_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_acc_controller_axi_w_0_0.tcl
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec 13 16:34:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_acc_controller_axi_w_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/run/media/aruyu/D512/tools/Xilinx/2025.2/data/ip'.
+Command: synth_design -top design_1_acc_controller_axi_w_0_0 -part xczu7ev-ffvc1156-2-e -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 249797
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2994.719 ; gain = 147.688 ; free physical = 7646 ; free virtual = 17991
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_1_acc_controller_axi_w_0_0' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:100]
+	Parameter MAX_LAYERS bound to: 32 - type: integer 
+	Parameter BUF_AW bound to: 14 - type: integer 
+	Parameter W_AW bound to: 28 - type: integer 
+	Parameter B_AW bound to: 12 - type: integer 
+	Parameter TSSC_EN bound to: 1 - type: integer 
+	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_S_AXI_ADDR_WIDTH bound to: 18 - type: integer 
+	Parameter C_M_AXI_ADDR_WIDTH bound to: 32 - type: integer 
+	Parameter C_M_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_M_AXI_ID_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'acc_controller_axi_wrapper' declared at '/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:17' bound to instance 'U0' of component 'acc_controller_axi_wrapper' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:221]
+INFO: [Synth 8-638] synthesizing module 'acc_controller_axi_wrapper' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:92]
+INFO: [Synth 8-113] binding component instance 'u_core_bufgce' to cell 'BUFGCE' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:309]
+INFO: [Synth 8-226] default block is never used [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:520]
+	Parameter MAX_LAYERS bound to: 32 - type: integer 
+	Parameter BUF_AW bound to: 14 - type: integer 
+	Parameter W_AW bound to: 28 - type: integer 
+	Parameter B_AW bound to: 12 - type: integer 
+	Parameter TSSC_EN bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'acc_controller' declared at '/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37' bound to instance 'u_acc_controller' of component 'acc_controller' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:672]
+INFO: [Synth 8-6157] synthesizing module 'acc_controller' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37]
+INFO: [Synth 8-6157] synthesizing module 'tssc_conv_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:35]
+INFO: [Synth 8-6157] synthesizing module 'asu' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/asu.sv:17]
+INFO: [Synth 8-6155] done synthesizing module 'asu' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/asu.sv:17]
+INFO: [Synth 8-6157] synthesizing module 'bsmac' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/bsmac.sv:23]
+INFO: [Synth 8-6155] done synthesizing module 'bsmac' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/bsmac.sv:23]
+INFO: [Synth 8-6155] done synthesizing module 'tssc_conv_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:35]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:381]
+INFO: [Synth 8-6157] synthesizing module 'requant_unit' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/requant_unit.sv:13]
+INFO: [Synth 8-6155] done synthesizing module 'requant_unit' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/requant_unit.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'conv_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:22]
+INFO: [Synth 8-6155] done synthesizing module 'conv_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:22]
+INFO: [Synth 8-6157] synthesizing module 'fc_engine' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/fc_engine.sv:14]
+INFO: [Synth 8-6155] done synthesizing module 'fc_engine' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/fc_engine.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'pool2x2' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:24]
+INFO: [Synth 8-226] default block is never used [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:79]
+INFO: [Synth 8-6155] done synthesizing module 'pool2x2' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/pool2x2.sv:24]
+INFO: [Synth 8-6155] done synthesizing module 'acc_controller' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:37]
+INFO: [Synth 8-256] done synthesizing module 'acc_controller_axi_wrapper' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:92]
+INFO: [Synth 8-256] done synthesizing module 'design_1_acc_controller_axi_w_0_0' (0#1) [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.gen/sources_1/bd/design_1/ip/design_1_acc_controller_axi_w_0_0/synth/design_1_acc_controller_axi_w_0_0.vhd:100]
+WARNING: [Synth 8-6014] Unused sequential element grp_bli_reg was removed.  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:169]
+WARNING: [Synth 8-7137] Register op_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:298]
+WARNING: [Synth 8-7137] Register relu_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:299]
+WARNING: [Synth 8-7137] Register req_byp_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:172]
+WARNING: [Synth 8-7137] Register l_tssc_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:142]
+WARNING: [Synth 8-7137] Register l_ci_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:302]
+WARNING: [Synth 8-7137] Register l_co_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:303]
+WARNING: [Synth 8-7137] Register l_h_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:226]
+WARNING: [Synth 8-7137] Register l_w_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:206]
+WARNING: [Synth 8-7137] Register l_mult_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:306]
+WARNING: [Synth 8-7137] Register l_shift_reg in module acc_controller has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:307]
+WARNING: [Synth 8-4767] Trying to implement RAM 'cache_data_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.srcs/sources_1/new/acc_controller_wrapper.vhd:304]
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	3: Invalid write to RAM. 
+	4: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	5: Invalid write to RAM. 
+	6: Invalid write to RAM. 
+	7: No valid clock found for write to RAM. 
+WARNING: [Synth 8-13159] Potential Runtime issue for RAM 'cache_data_reg' since this is dissolved into (32768) registers bits. Consider modifying RTL as per supported RAM templates
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[2] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[2] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[1] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+INFO: [Synth 8-7129] Port M_AXI_RID[0] in module acc_controller_axi_wrapper is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3877.617 ; gain = 1030.586 ; free physical = 6665 ; free virtual = 17070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3877.617 ; gain = 1030.586 ; free physical = 6647 ; free virtual = 17070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3877.617 ; gain = 1030.586 ; free physical = 6647 ; free virtual = 17070
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3877.617 ; gain = 0.000 ; free physical = 6732 ; free virtual = 17079
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4048.637 ; gain = 0.000 ; free physical = 6605 ; free virtual = 17007
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.37 . Memory (MB): peak = 4048.672 ; gain = 0.000 ; free physical = 6604 ; free virtual = 17006
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:29 ; elapsed = 00:00:27 . Memory (MB): peak = 4048.672 ; gain = 1201.641 ; free physical = 6644 ; free virtual = 17043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:29 ; elapsed = 00:00:27 . Memory (MB): peak = 4056.641 ; gain = 1209.609 ; free physical = 6644 ; free virtual = 17043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:27 . Memory (MB): peak = 4056.641 ; gain = 1209.609 ; free physical = 6643 ; free virtual = 17042
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3936] Found unconnected internal register 'act_base_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:305]
+WARNING: [Synth 8-3936] Found unconnected internal register 'row_off_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:302]
+WARNING: [Synth 8-3936] Found unconnected internal register 'grp_off_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:297]
+WARNING: [Synth 8-3936] Found unconnected internal register 'act_stride_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:281]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'tssc_conv_engine'
+WARNING: [Synth 8-3936] Found unconnected internal register 'plane_size_r_reg' and it is trimmed from '32' to '26' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:115]
+WARNING: [Synth 8-3936] Found unconnected internal register 'w_data_d_reg' and it is trimmed from '8' to '4' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:103]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'conv_engine'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'fc_engine'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'pool2x2'
+WARNING: [Synth 8-3936] Found unconnected internal register 'pool_ow_reg' and it is trimmed from '16' to '14' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:207]
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'acc_controller'
+INFO: [Synth 8-802] inferred FSM for state register 'm_state_reg' in module 'acc_controller_axi_wrapper'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                         00000001 |                             0000
+                  S_INIT |                         00000010 |                             0001
+                   S_GRP |                         00000100 |                             0010
+                   S_ACT |                         00001000 |                             0011
+                   S_MAC |                         00010000 |                             0100
+                  S_NEXT |                         00100000 |                             0101
+                  S_PUSH |                         01000000 |                             0110
+                   S_FIN |                         10000000 |                             0111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'tssc_conv_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+                  S_INIT |                              011 |                              001
+                   S_MAC |                              110 |                              010
+                S_DRAIN1 |                              101 |                              011
+                S_DRAIN2 |                              100 |                              100
+                  S_PUSH |                              010 |                              101
+                   S_FIN |                              001 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'conv_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+                  S_INIT |                              001 |                              001
+                   S_MAC |                              010 |                              010
+                S_DRAIN1 |                              011 |                              011
+                S_DRAIN2 |                              100 |                              100
+                  S_PUSH |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'fc_engine'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                               00 |                               00
+               S_COLLECT |                               01 |                               01
+                  S_EMIT |                               10 |                               10
+                   S_FIN |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'pool2x2'
+INFO: [Synth 8-6904] The RAM "acc_controller:/cfg_regs_reg" of size (depth=193 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+              S_LOAD_CFG |                              001 |                              001
+                 S_SETUP |                              010 |                              010
+                   S_RUN |                              011 |                              011
+                  S_POOL |                              100 |                              100
+             S_LAYER_END |                              101 |                              101
+                  S_DONE |                              110 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'acc_controller'
+INFO: [Synth 8-6904] The RAM "acc_controller_axi_wrapper:/cache_tag_reg" of size (depth=64 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  m_idle |                              001 |                               00
+                    m_ar |                              010 |                               01
+                     m_r |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'm_state_reg' using encoding 'one-hot' in module 'acc_controller_axi_wrapper'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:15 ; elapsed = 00:01:13 . Memory (MB): peak = 4056.641 ; gain = 1209.609 ; free physical = 6386 ; free virtual = 16955
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   65 Bit       Adders := 5     
+	   2 Input   32 Bit       Adders := 2     
+	  16 Input   32 Bit       Adders := 2     
+	  18 Input   32 Bit       Adders := 1     
+	   2 Input   24 Bit       Adders := 2     
+	   3 Input   17 Bit       Adders := 4     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 30    
+	   2 Input    8 Bit       Adders := 6     
+	   2 Input    6 Bit       Adders := 1     
+	   6 Input    5 Bit       Adders := 1     
+	   5 Input    5 Bit       Adders := 1     
+	   4 Input    5 Bit       Adders := 1     
+	   3 Input    5 Bit       Adders := 1     
+	   7 Input    5 Bit       Adders := 1     
+	   8 Input    5 Bit       Adders := 1     
+	   9 Input    5 Bit       Adders := 1     
+	  10 Input    5 Bit       Adders := 1     
+	  11 Input    5 Bit       Adders := 1     
+	  12 Input    5 Bit       Adders := 1     
+	  13 Input    5 Bit       Adders := 1     
+	  14 Input    5 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 4     
+	   3 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	               64 Bit    Registers := 1     
+	               48 Bit    Registers := 2     
+	               32 Bit    Registers := 11    
+	               26 Bit    Registers := 2     
+	               24 Bit    Registers := 5     
+	               18 Bit    Registers := 1     
+	               17 Bit    Registers := 3     
+	               16 Bit    Registers := 32    
+	               14 Bit    Registers := 1     
+	                8 Bit    Registers := 4123  
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 48    
++---Multipliers : 
+	              16x32  Multipliers := 2     
++---RAMs : 
+	             128K Bit	(16384 X 8 bit)          RAMs := 2     
+	             128K Bit	(4096 X 32 bit)          RAMs := 1     
+	               6K Bit	(193 X 32 bit)          RAMs := 1     
+	             1024 Bit	(64 X 16 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 4     
+	   3 Input   64 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 4     
+	   2 Input   32 Bit        Muxes := 72    
+	   3 Input   32 Bit        Muxes := 1     
+	   5 Input   32 Bit        Muxes := 1     
+	   8 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 1     
+	   7 Input   32 Bit        Muxes := 1     
+	   2 Input   28 Bit        Muxes := 2     
+	   2 Input   26 Bit        Muxes := 3     
+	   2 Input   24 Bit        Muxes := 7     
+	   8 Input   24 Bit        Muxes := 1     
+	   2 Input   18 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 12    
+	  11 Input   16 Bit        Muxes := 2     
+	   8 Input   16 Bit        Muxes := 5     
+	   7 Input   16 Bit        Muxes := 11    
+	   6 Input   16 Bit        Muxes := 2     
+	   4 Input   16 Bit        Muxes := 1     
+	   3 Input   16 Bit        Muxes := 3     
+	   2 Input   14 Bit        Muxes := 6     
+	   3 Input   14 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 22    
+	   8 Input    8 Bit        Muxes := 1     
+	   7 Input    8 Bit        Muxes := 1     
+	   3 Input    8 Bit        Muxes := 1     
+	   8 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 11    
+	   3 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 2     
+	   7 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 6     
+	   6 Input    3 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 9     
+	   4 Input    2 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 1     
+	   7 Input    2 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 42    
+	   2 Input    1 Bit        Muxes := 154   
+	   5 Input    1 Bit        Muxes := 14    
+	  11 Input    1 Bit        Muxes := 2     
+	   4 Input    1 Bit        Muxes := 19    
+	   8 Input    1 Bit        Muxes := 16    
+	   7 Input    1 Bit        Muxes := 39    
+	   6 Input    1 Bit        Muxes := 11    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port S_AXI_BRESP[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port S_AXI_BRESP[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port S_AXI_RRESP[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port S_AXI_RRESP[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARID[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[7] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[6] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[5] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[4] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[3] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[2] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[1] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLEN[0] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARSIZE[2] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARSIZE[1] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARSIZE[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARBURST[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARBURST[0] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARLOCK driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARCACHE[3] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARCACHE[2] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARCACHE[1] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARCACHE[0] driven by constant 1
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARPROT[2] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARPROT[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARPROT[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARQOS[3] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARQOS[2] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARQOS[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_acc_controller_axi_w_0_0 has port M_AXI_ARQOS[0] driven by constant 0
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[2] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[1] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_AWPROT[0] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[1] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARADDR[0] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[2] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[1] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port S_AXI_ARPROT[0] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port M_AXI_RID[0] in module design_1_acc_controller_axi_w_0_0 is either unconnected or has no load
+INFO: [Synth 8-4471] merging register 'act_addr_r_reg[25:0]' into 'act_addr_r_reg[25:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:155]
+INFO: [Synth 8-4471] merging register 'xi_r_reg[16:0]' into 'xi_r_reg[16:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:296]
+INFO: [Synth 8-4471] merging register 'act_stride_r_reg[25:0]' into 'act_stride_r_reg[25:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:281]
+WARNING: [Synth 8-3936] Found unconnected internal register 'grp_off_r_reg' and it is trimmed from '48' to '9' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:297]
+WARNING: [Synth 8-3936] Found unconnected internal register 'grp_off_r_reg' and it is trimmed from '48' to '17' bits. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:297]
+WARNING: [Synth 8-6014] Unused sequential element grp_off_r_reg was removed.  [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:297]
+INFO: [Synth 8-5544] ROM "grp_vli" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "grp_colval" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+DSP Report: Generating DSP row_off_r_reg, operation Mode is: (A*B)'.
+DSP Report: register row_off_r_reg is absorbed into DSP row_off_r_reg.
+DSP Report: operator row_off_r0 is absorbed into DSP row_off_r_reg.
+DSP Report: Generating DSP act_stride_r_reg, operation Mode is: (A*B)'.
+DSP Report: register act_stride_r_reg is absorbed into DSP act_stride_r_reg.
+DSP Report: operator act_stride_r0 is absorbed into DSP act_stride_r_reg.
+DSP Report: Generating DSP grp_off_r0, operation Mode is: A*B.
+DSP Report: operator grp_off_r0 is absorbed into DSP grp_off_r0.
+DSP Report: operator grp_off_r0 is absorbed into DSP grp_off_r0.
+DSP Report: Generating DSP act_base_r_reg, operation Mode is: (PCIN+(A:0x0):B2+C')'.
+DSP Report: register xi_r_reg is absorbed into DSP act_base_r_reg.
+DSP Report: register act_base_r_reg is absorbed into DSP act_base_r_reg.
+DSP Report: register act_base_r_reg is absorbed into DSP act_base_r_reg.
+DSP Report: operator act_base_r0 is absorbed into DSP act_base_r_reg.
+DSP Report: Generating DSP act_addr_r0, operation Mode is: C'+(A*B)'.
+DSP Report: register act_addr_r_reg is absorbed into DSP act_addr_r0.
+DSP Report: register act_stride_r_reg is absorbed into DSP act_addr_r0.
+DSP Report: operator act_stride_r0 is absorbed into DSP act_addr_r0.
+DSP Report: operator act_addr_r0 is absorbed into DSP act_addr_r0.
+DSP Report: Generating DSP prod, operation Mode is: A*B.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: Generating DSP prod, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: Generating DSP prod, operation Mode is: A*B.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: Generating DSP prod, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator prod is absorbed into DSP prod.
+DSP Report: operator prod is absorbed into DSP prod.
+INFO: [Synth 8-4471] merging register 'acc_reg[31:0]' into 'acc_reg[31:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:121]
+DSP Report: Generating DSP in_addr2, operation Mode is: A*B.
+DSP Report: operator in_addr2 is absorbed into DSP in_addr2.
+DSP Report: Generating DSP plane_size_r_reg, operation Mode is: (A*B)'.
+DSP Report: register plane_size_r_reg is absorbed into DSP plane_size_r_reg.
+DSP Report: operator plane_size_r0 is absorbed into DSP plane_size_r_reg.
+DSP Report: Generating DSP in_addr0, operation Mode is: C+A*B.
+DSP Report: operator in_addr0 is absorbed into DSP in_addr0.
+DSP Report: operator in_addr2 is absorbed into DSP in_addr0.
+INFO: [Synth 8-4471] merging register 'acc_reg[31:0]' into 'acc_reg[31:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/fc_engine.sv:79]
+DSP Report: Generating DSP last_block0, operation Mode is: (C:0xffffffffffff)+A*B.
+DSP Report: operator last_block0 is absorbed into DSP last_block0.
+DSP Report: operator total_blocks is absorbed into DSP last_block0.
+INFO: [Synth 8-4471] merging register 'pool_plane_w_reg[15:0]' into 'pool_plane_w_reg[15:0]' [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:425]
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 2. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:383]
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 2. [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:382]
+INFO: [Synth 8-6904] The RAM "u_acc_controller/cfg_regs_reg" of size (depth=193 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP pool_state1, operation Mode is: (C:0xffffffffffff)+(A*B)'.
+DSP Report: register pool_plane_w_reg is absorbed into DSP pool_state1.
+DSP Report: operator pool_state1 is absorbed into DSP pool_state1.
+DSP Report: operator pool_plane_w0 is absorbed into DSP pool_state1.
+DSP Report: Generating DSP conv_dst_full1, operation Mode is: C+A*B.
+DSP Report: operator conv_dst_full1 is absorbed into DSP conv_dst_full1.
+DSP Report: operator conv_dst_full2 is absorbed into DSP conv_dst_full1.
+DSP Report: Generating DSP conv_dst_full, operation Mode is: C+A*B.
+DSP Report: operator conv_dst_full is absorbed into DSP conv_dst_full.
+DSP Report: operator conv_dst_full0 is absorbed into DSP conv_dst_full.
+DSP Report: Generating DSP pool_ow_reg, operation Mode is: (A*B)'.
+DSP Report: register pool_ow_reg is absorbed into DSP pool_ow_reg.
+DSP Report: operator pool_ow0 is absorbed into DSP pool_ow_reg.
+DSP Report: Generating DSP pool_dst_full, operation Mode is: C+A*B.
+DSP Report: operator pool_dst_full is absorbed into DSP pool_dst_full.
+DSP Report: operator pool_dst_full0 is absorbed into DSP pool_dst_full.
+DSP Report: Generating DSP pool_src_full1, operation Mode is: (D+A)*B.
+DSP Report: operator pool_src_full1 is absorbed into DSP pool_src_full1.
+DSP Report: operator pool_row is absorbed into DSP pool_src_full1.
+DSP Report: Generating DSP pool_plane_w_reg, operation Mode is: (A*B)'.
+DSP Report: register pool_plane_w_reg is absorbed into DSP pool_plane_w_reg.
+DSP Report: operator pool_plane_w0 is absorbed into DSP pool_plane_w_reg.
+DSP Report: Generating DSP pool_src_full, operation Mode is: C+A*B.
+DSP Report: operator pool_src_full is absorbed into DSP pool_src_full.
+DSP Report: operator pool_src_full1 is absorbed into DSP pool_src_full.
+DSP Report: Generating DSP pool_src_full, operation Mode is: PCIN+(A:0x0):B+C.
+DSP Report: operator pool_src_full is absorbed into DSP pool_src_full.
+DSP Report: Generating DSP out_size1, operation Mode is: A*B.
+DSP Report: operator out_size1 is absorbed into DSP out_size1.
+DSP Report: Generating DSP out_size0, operation Mode is: A*B.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: Generating DSP out_size0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: Generating DSP out_size1, operation Mode is: A*B.
+DSP Report: operator out_size1 is absorbed into DSP out_size1.
+DSP Report: Generating DSP out_size0, operation Mode is: A*B.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: Generating DSP out_size0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+DSP Report: operator out_size0 is absorbed into DSP out_size0.
+INFO: [Synth 8-6904] The RAM "acc_controller_axi_wrapper__GB6/cache_tag_reg" of size (depth=64 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-7129] Port cfg_h[0] in module pool2x2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg_w[0] in module pool2x2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_data[7] in module conv_engine is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_data[6] in module conv_engine is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_data[5] in module conv_engine is either unconnected or has no load
+WARNING: [Synth 8-7129] Port w_data[4] in module conv_engine is either unconnected or has no load
+INFO: [Synth 8-12589] Found 26 bits of RAM  (u_acc_controller/i_4) with no load. RAM width may be reduced from 32 to 6 
+INFO: [Synth 8-6904] The RAM "u_acc_controller/cfg_regs_reg" of size (depth=193 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "acc_controller_axi_wrapper__GB6/cache_tag_reg" of size (depth=64 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-3886] merging instance 'u_acc_controller/g_tssc.u_tssc_conv/ng_reg[13]' (FDCE) to 'u_acc_controller/g_tssc.u_tssc_conv/ng_reg[14]'
+INFO: [Synth 8-3886] merging instance 'u_acc_controller/g_tssc.u_tssc_conv/ng_reg[14]' (FDCE) to 'u_acc_controller/g_tssc.u_tssc_conv/ng_reg[15]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_acc_controller/\g_tssc.u_tssc_conv /\ng_reg[15] )
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:02 ; elapsed = 00:02:25 . Memory (MB): peak = 4084.574 ; gain = 1237.543 ; free physical = 497 ; free virtual = 9579
+---------------------------------------------------------------------------------
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size0_23 : 0 0 : 3017 5738 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size0_23 : 0 1 : 2721 5738 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size0_28 : 0 0 : 2759 5302 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size0_28 : 0 1 : 2543 5302 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 prod_8 : 0 0 : 2701 5011 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 prod_8 : 0 1 : 2310 5011 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 prod_b : 0 0 : 2158 4053 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 prod_b : 0 1 : 1895 4053 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 grp_off_r0_4 : 0 0 : 3658 3658 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 in_addr0_11 : 0 0 : 2993 2993 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 row_off_r_reg_6 : 0 0 : 1972 2217 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 row_off_r_reg_6 : 0 1 : 245 2217 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 act_addr_r0_0 : 0 0 : 2075 2075 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_state1_15 : 0 0 : 2007 2007 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 act_stride_r_reg_2 : 0 0 : 1972 1972 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 plane_size_r_reg_e : 0 0 : 1972 1972 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_plane_w_reg_1d : 0 0 : 1972 1972 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 in_addr2_f : 0 0 : 1946 1946 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size1_22 : 0 0 : 1946 1946 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 out_size1_26 : 0 0 : 1753 1753 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 last_block0_13 : 0 0 : 1712 1712 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_src_full_20 : 0 0 : 1507 1548 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_src_full_20 : 0 1 : 41 1548 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 conv_dst_full1_1b : 0 0 : 1507 1507 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 conv_dst_full_1c : 0 0 : 1507 1507 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_dst_full_19 : 0 0 : 1507 1507 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_src_full1_1e : 0 0 : 1493 1493 : Used 1 time 0
+ Sort Area is acc_controller_axi_wrapper__GB6 pool_ow_reg_17 : 0 0 : 1480 1480 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name                     | RTL Object   | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|u_acc_controller                | buf_a_reg    | 16 K x 8(READ_FIRST)   | W |   | 16 K x 8(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 4               | 
+|u_acc_controller                | buf_b_reg    | 16 K x 8(READ_FIRST)   | W |   | 16 K x 8(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 4               | 
+|acc_controller_axi_wrapper__GB6 | bias_ram_reg | 4 K x 32(READ_FIRST)   | W |   | 4 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      |                 | 
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------------------------+---------------+-----------+----------------------+----------------+
+|Module Name                     | RTL Object    | Inference | Size (Depth x Width) | Primitives     | 
++--------------------------------+---------------+-----------+----------------------+----------------+
+|u_acc_controller                | cfg_regs_reg  | Implied   | 256 x 32             | RAM64M8 x 100  | 
+|acc_controller_axi_wrapper__GB6 | cache_tag_reg | Implied   | 64 x 16              | RAM64M8 x 3    | 
++--------------------------------+---------------+-----------+----------------------+----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-----------------+---------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name      | DSP Mapping               | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-----------------+---------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|tssc_conv_engine | (A*B)'                    | 16     | 16     | -      | -      | 26     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|tssc_conv_engine | (A*B)'                    | 16     | 16     | -      | -      | 26     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|tssc_conv_engine | A*B                       | 27     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|tssc_conv_engine | (PCIN+(A:0x0):B2+C')'     | 30     | 16     | 26     | -      | -1     | 0    | 1    | 1    | -    | -     | 0    | 1    | 
+|tssc_conv_engine | C'+(A*B)'                 | 16     | 16     | 26     | -      | 26     | 0    | 0    | 1    | -    | -     | 1    | 0    | 
+|requant_unit     | A*B                       | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | (PCIN>>17)+A*B            | 16     | 15     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | A*B                       | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | (PCIN>>17)+A*B            | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_engine      | A*B                       | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_engine      | (A*B)'                    | 16     | 16     | -      | -      | 26     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|conv_engine      | C+A*B                     | 26     | 16     | 26     | -      | 26     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|pool2x2          | (C:0xffffffffffff)+A*B    | 15     | 15     | 16     | -      | 16     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | (C:0xffffffffffff)+(A*B)' | 16     | 16     | 16     | -      | 16     | 0    | 0    | 0    | -    | -     | 1    | 0    | 
+|acc_controller   | C+A*B                     | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | C+A*B                     | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | (A*B)'                    | 14     | 14     | -      | -      | 14     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|acc_controller   | C+A*B                     | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | (D+A)*B                   | 1      | 14     | -      | 14     | 28     | 0    | 0    | -    | 0    | 0     | 0    | 0    | 
+|acc_controller   | (A*B)'                    | 16     | 16     | -      | -      | 16     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|acc_controller   | C+A*B                     | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | PCIN+(A:0x0):B+C          | 30     | 1      | 14     | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B                       | 16     | 15     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B                       | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | (PCIN>>17)+A*B            | 16     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B                       | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B                       | 18     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | (PCIN>>17)+A*B            | 17     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-----------------+---------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:54 ; elapsed = 00:02:32 . Memory (MB): peak = 4084.574 ; gain = 1237.543 ; free physical = 1993 ; free virtual = 11293
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name                     | RTL Object   | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|u_acc_controller                | buf_a_reg    | 16 K x 8(READ_FIRST)   | W |   | 16 K x 8(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 4               | 
+|u_acc_controller                | buf_b_reg    | 16 K x 8(READ_FIRST)   | W |   | 16 K x 8(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      | 4               | 
+|acc_controller_axi_wrapper__GB6 | bias_ram_reg | 4 K x 32(READ_FIRST)   | W |   | 4 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 4      |                 | 
++--------------------------------+--------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++--------------------------------+---------------+-----------+----------------------+----------------+
+|Module Name                     | RTL Object    | Inference | Size (Depth x Width) | Primitives     | 
++--------------------------------+---------------+-----------+----------------------+----------------+
+|u_acc_controller                | cfg_regs_reg  | Implied   | 256 x 32             | RAM64M8 x 100  | 
+|acc_controller_axi_wrapper__GB6 | cache_tag_reg | Implied   | 64 x 16              | RAM64M8 x 3    | 
++--------------------------------+---------------+-----------+----------------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3886] merging instance 'U0i_6/U0/u_acc_controller/u_conv/w_data_d_reg[0]' (FD) to 'U0i_6/U0/u_acc_controller/u_fc/w_data_d_reg[0]'
+INFO: [Synth 8-3886] merging instance 'U0i_6/U0/u_acc_controller/u_conv/w_data_d_reg[1]' (FD) to 'U0i_6/U0/u_acc_controller/u_fc/w_data_d_reg[1]'
+INFO: [Synth 8-3886] merging instance 'U0i_6/U0/u_acc_controller/u_conv/w_data_d_reg[2]' (FD) to 'U0i_6/U0/u_acc_controller/u_fc/w_data_d_reg[2]'
+INFO: [Synth 8-3886] merging instance 'U0i_6/U0/u_acc_controller/u_conv/w_data_d_reg[3]' (FD) to 'U0i_6/U0/u_acc_controller/u_fc/w_data_d_reg[3]'
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/tssc_conv_engine.sv:107]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/conv_engine.sv:87]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:205]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:208]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:203]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:203]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:205]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:203]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/SRCS/hdl/acc_controller.sv:204]
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/u_acc_controller/buf_a_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/u_acc_controller/buf_b_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/bias_ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/bias_ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/bias_ram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0i_6/U0/bias_ram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:58 ; elapsed = 00:02:42 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 611 ; free virtual = 7115
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance U0/u_acc_controller/buf_a_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/u_acc_controller/buf_b_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/bias_ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/bias_ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/bias_ram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/bias_ram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:03:05 ; elapsed = 00:02:49 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 746 ; free virtual = 7078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:03:06 ; elapsed = 00:02:49 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 746 ; free virtual = 7078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:03:07 ; elapsed = 00:02:51 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 764 ; free virtual = 7081
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:03:07 ; elapsed = 00:02:51 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 764 ; free virtual = 7081
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:03:15 ; elapsed = 00:02:59 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 669 ; free virtual = 7062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:03:15 ; elapsed = 00:02:59 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 669 ; free virtual = 7063
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name      | DSP Mapping     | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|acc_controller   | (C+A'*B')'      | 16     | 16     | 48     | -      | 16     | 1    | 1    | 0    | -    | -     | 0    | 1    | 
+|acc_controller   | C+A*B'          | 14     | 14     | 14     | -      | 14     | 0    | 1    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | C+A*B'          | 14     | 14     | 14     | -      | 14     | 0    | 1    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | (A'*B')'        | 14     | 14     | -      | -      | 14     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|acc_controller   | C+A*B           | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | D+A*B'          | 1      | 14     | -      | 14     | 28     | 0    | 1    | -    | 0    | 0     | 0    | 0    | 
+|acc_controller   | (A'*B')'        | 16     | 16     | -      | -      | 16     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|acc_controller   | C+A*B           | 14     | 14     | 14     | -      | 14     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|acc_controller   | PCIN+A:B+C      | 0      | 1      | -      | -      | 14     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A'*B'           | 16     | 15     | -      | -      | 31     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B'            | 17     | 15     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | PCIN>>17+A'*B   | 15     | 14     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A'*B'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | A*B'            | 17     | 16     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|acc_controller   | PCIN>>17+A'*B   | 16     | 15     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|tssc_conv_engine | (A'*B')'        | 16     | 16     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|tssc_conv_engine | (A'*B')'        | 16     | 16     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|tssc_conv_engine | A*B             | 26     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|tssc_conv_engine | (PCIN+A:B'+C')' | 0      | 16     | -      | -      | 26     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|tssc_conv_engine | C'+(A'*B')'     | 16     | 16     | 26     | -      | 26     | 1    | 1    | 1    | -    | -     | 1    | 0    | 
+|conv_engine      | A*B'            | 16     | 16     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_engine      | (A'*B')'        | 16     | 16     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|conv_engine      | C+A*B           | 26     | 16     | 26     | -      | 26     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|pool2x2          | C+A'*B'         | 15     | 15     | 48     | -      | 16     | 1    | 1    | 0    | -    | -     | 0    | 0    | 
+|requant_unit     | A'*B            | 17     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | PCIN>>17+A'*B   | 15     | 0      | -      | -      | 31     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | A*B'            | 17     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|requant_unit     | PCIN>>17+A*B'   | 17     | 15     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |BUFGCE          |     1|
+|2     |CARRY8          |   205|
+|3     |DSP_ALU         |    28|
+|4     |DSP_A_B_DATA    |    28|
+|5     |DSP_C_DATA      |    28|
+|6     |DSP_MULTIPLIER  |    28|
+|7     |DSP_M_DATA      |    28|
+|8     |DSP_OUTPUT      |    28|
+|9     |DSP_PREADD      |    28|
+|10    |DSP_PREADD_DATA |    28|
+|11    |LUT1            |   146|
+|12    |LUT2            |  1319|
+|13    |LUT3            |   827|
+|14    |LUT4            |  4037|
+|15    |LUT5            |  3087|
+|16    |LUT6            | 30524|
+|17    |MUXF7           |  4381|
+|18    |MUXF8           |  2184|
+|19    |RAM64M          |     1|
+|20    |RAM64M8         |    70|
+|21    |RAMB36E2        |    12|
+|22    |FDCE            |   602|
+|23    |FDPE            |     2|
+|24    |FDRE            | 33836|
+|25    |FDSE            |     3|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:03:15 ; elapsed = 00:02:59 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 669 ; free virtual = 7063
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 16 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:03:03 ; elapsed = 00:02:53 . Memory (MB): peak = 4092.578 ; gain = 1074.492 ; free physical = 9578 ; free virtual = 16004
+Synthesis Optimization Complete : Time (s): cpu = 00:03:15 ; elapsed = 00:03:01 . Memory (MB): peak = 4092.578 ; gain = 1245.547 ; free physical = 9587 ; free virtual = 16010
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.46 ; elapsed = 00:00:00.47 . Memory (MB): peak = 4092.578 ; gain = 0.000 ; free physical = 9570 ; free virtual = 16065
+INFO: [Netlist 29-17] Analyzing 6869 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 4 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4136.680 ; gain = 0.000 ; free physical = 9511 ; free virtual = 16065
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 99 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 28 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 1 instance 
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 70 instances
+
+Synth Design complete | Checksum: b424da3a
+INFO: [Common 17-83] Releasing license: Synthesis
+150 Infos, 29 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:03:28 ; elapsed = 00:03:14 . Memory (MB): peak = 4136.715 ; gain = 2438.270 ; free physical = 9484 ; free virtual = 16069
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 10836.617; main = 3104.027; forked = 7934.996
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 20079.840; main = 4136.684; forked = 15999.180
+INFO: [Coretcl 2-1174] Renamed 7 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.07 . Memory (MB): peak = 4160.691 ; gain = 0.000 ; free physical = 9467 ; free virtual = 16066
+INFO: [Common 17-1381] The checkpoint '/home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.runs/design_1_acc_controller_axi_w_0_0_synth_1/design_1_acc_controller_axi_w_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_acc_controller_axi_w_0_0_utilization_synth.rpt -pb design_1_acc_controller_axi_w_0_0_utilization_synth.pb
+write_vhdl: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4160.691 ; gain = 0.000 ; free physical = 9190 ; free virtual = 16020
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 13 16:38:22 2026...

@@ -1,0 +1,33 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Dec 13 15:17:05 2026
+# Process ID         : 38400
+# Current directory  : /home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.runs/design_1_zynq_ultra_ps_e_0_0_synth_1
+# Command line       : vivado -log design_1_zynq_ultra_ps_e_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_zynq_ultra_ps_e_0_0.tcl
+# Log file           : /home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/design_1_zynq_ultra_ps_e_0_0.vds
+# Journal file       : /home/aruyu/work/03_master/2nd_batch/02_ai_circuit_design/PBL/infer-vgg16-rtl/PRJS/tssc/tssc.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/vivado.jou
+# Running On         : aruyu-lnx
+# Platform           : unknown
+# Operating System   : unknown
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2200.022 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16583 MB
+# Swap memory        : 8291 MB
+# Total Virtual      : 24875 MB
+# Available Virtual  : 13423 MB
+#-----------------------------------------------------------
+source design_1_zynq_ultra_ps_e_0_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:07 . Memory (MB): peak = 1684.984 ; gain = 139.055 ; free physical = 310 ; free virtual = 9146
+Command: synth_design -top design_1_zynq_ultra_ps_e_0_0 -part xczu7ev-ffvc1156-2-e -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 39029

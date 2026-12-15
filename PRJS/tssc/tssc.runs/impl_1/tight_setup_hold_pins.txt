@@ -1,0 +1,36 @@
++====================+===================+===================================================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                                               |
++====================+===================+===================================================================================+
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[0] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[0] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[0] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[0] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[7] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[4] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[7] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[4] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[7] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[7] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[3] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[4] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[4] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[6] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[6] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[3] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[5] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[2] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[3] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[6] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[3] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[5] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[6] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[2] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[5] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[5] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_3/DINADIN[1] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[2] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[2] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_2/DINADIN[1] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_0/DINADIN[1] |
+| clk_pl_0           | clk_pl_0          | design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/buf_a_reg_bram_1/DINADIN[1] |
++--------------------+-------------------+-----------------------------------------------------------------------------------+

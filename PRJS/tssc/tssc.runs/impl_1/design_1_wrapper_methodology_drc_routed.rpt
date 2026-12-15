@@ -1,0 +1,557 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Dec 13 16:47:40 2026
+| Host         : aruyu-lnx running 64-bit unknown
+| Command      : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
+| Design       : design_1_wrapper
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 101
++---------+----------+---------------------------------------+--------+
+| Rule    | Severity | Description                           | Checks |
++---------+----------+---------------------------------------+--------+
+| DPIR-2  | Warning  | Asynchronous driver check             | 99     |
+| LUTAR-1 | Warning  | LUT drives async reset alert          | 1      |
+| CLKC-9  | Advisory | BUFGCE with active CE has BUFG driver | 1      |
++---------+----------+---------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+DPIR-2#1 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#2 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#3 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#4 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#5 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[14] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#6 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[15] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#7 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[16] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#8 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#9 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#10 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#11 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#12 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#13 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/grp_off_r0/B[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#14 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#15 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#16 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#17 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#18 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#19 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#20 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#21 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#22 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#23 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#24 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#25 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#26 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#27 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/A[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#28 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#29 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#30 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#31 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#32 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#33 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#34 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#35 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#36 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#37 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#38 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#39 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#40 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#41 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_dst_full/C[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#42 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#43 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#44 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#45 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#46 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#47 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#48 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#49 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#50 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#51 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#52 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#53 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#54 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#55 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full/A[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#56 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/A[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#57 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#58 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#59 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#60 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#61 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#62 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#63 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#64 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#65 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#66 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#67 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#68 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#69 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full1/D[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#70 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/B[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#71 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#72 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#73 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#74 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#75 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#76 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#77 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#78 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#79 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#80 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#81 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#82 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#83 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_src_full__0/C[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#84 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[0] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#85 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[10] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#86 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[11] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#87 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[12] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#88 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[13] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#89 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[14] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#90 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[15] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#91 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[1] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#92 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[2] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#93 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[3] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#94 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[4] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#95 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[5] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#96 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[6] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#97 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[7] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#98 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[8] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPIR-2#99 Warning
+Asynchronous driver check  
+DSP design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0 input pin design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/u_conv/in_addr0/B[9] is connected to registers with an asynchronous reset. This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+LUTAR-1#1 Warning
+LUT drives async reset alert  
+LUT cell design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/g_tssc.u_tssc_conv/FSM_onehot_state[7]_i_3, with 2 or more inputs, drives asynchronous preset/clear pin(s) design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[14]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[15]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[1]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[2]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[3]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[4]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[5]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[6]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[7]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[8]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_plane_reg[9]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_rd_vld_reg/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_start_reg/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_state_reg[0]/CLR,
+design_1_i/acc_controller_axi_w_0/U0/u_acc_controller/pool_state_reg[1]/CLR
+ (the first 15 of 604 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
+Related violations: <none>
+
+CLKC-9#1 Advisory
+BUFGCE with active CE has BUFG driver  
+The BUFGCE cell design_1_i/acc_controller_axi_w_0/U0/u_core_bufgce design_1_i/acc_controller_axi_w_0/U0/u_core_bufgce/I pin (and CE is ACTIVE) is driven by BUFG_PS clock buffer design_1_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG. Please review your clocking topology. If this cascaded clocking topology is desired to meet the clock enable timing requirements, then this methodology check can be waived. If this cascaded clocking topology is not desired, it should be reconnected in parallel to the driving clock buffer in order to reduce skew. Cascaded buffers introduce skew that can lead to difficult or impossible timing closure.
+Related violations: <none>
+
+
