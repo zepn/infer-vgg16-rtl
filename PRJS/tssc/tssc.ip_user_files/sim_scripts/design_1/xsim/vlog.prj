@@ -1,0 +1,40 @@
+verilog xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/sim/design_1_zynq_ultra_ps_e_0_0_vip_wrapper.v" \
+
+sv xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_2/sim/bd_886d_s00mmu_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_3/sim/bd_886d_s00tr_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_4/sim/bd_886d_s00sic_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_5/sim/bd_886d_s00a2s_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_6/sim/bd_886d_sarn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_7/sim/bd_886d_srn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_8/sim/bd_886d_sawn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_9/sim/bd_886d_swn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_10/sim/bd_886d_sbn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_11/sim/bd_886d_m00s2a_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/ip/ip_12/sim/bd_886d_m00e_0.sv" \
+
+verilog xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/bd_0/sim/bd_886d.v" \
+
+sv xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_1/sim/design_1_smartconnect_0_1.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_2/sim/bd_88fd_s00mmu_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_3/sim/bd_88fd_s00tr_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_4/sim/bd_88fd_s00sic_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_5/sim/bd_88fd_s00a2s_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_6/sim/bd_88fd_sarn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_7/sim/bd_88fd_srn_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_8/sim/bd_88fd_m00s2a_0.sv" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/ip/ip_9/sim/bd_88fd_m00e_0.sv" \
+
+verilog xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/bd_0/sim/bd_88fd.v" \
+
+sv xil_defaultlib -i "../../../../../../../../../../../../../../run/media/aruyu/D512/tools/Xilinx/2025.2/data/rsb/busdef" --include "/run/media/aruyu/D512/tools/Xilinx/2025.2/data/xilinx_vip/include" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/a0fe/hdl" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../tssc.gen/sources_1/bd/design_1/ipshared/00fe/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_smartconnect_1_0/sim/design_1_smartconnect_1_0.sv" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
