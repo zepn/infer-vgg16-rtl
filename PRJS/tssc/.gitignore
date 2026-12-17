@@ -3,5 +3,5 @@
 #*.gen
 #*.ip_user_files
 #*.runs
-*.srcs/utils*/imports/synth*/*.dcp
-*.srcs/utils_1/imports/synth_1/*.dcp
+#*.srcs/utils*/imports/synth*/*.dcp
+#*.srcs/utils_1/imports/synth_1/*.dcp
